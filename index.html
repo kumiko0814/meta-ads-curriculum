@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta広告運用 ゼロから最強になる 4週間カリキュラム</title>
+<style>
+  :root{
+    --bg:#eef4fb;          /* 薄いブルー */
+    --card:#ffffff;
+    --navy:#1f3a5f;        /* ネイビー */
+    --navy-soft:#33507a;
+    --pink:#d98a96;        /* スモーキーピンク */
+    --pink-deep:#c4707d;
+    --ink:#2b3340;
+    --sub:#6b7787;
+    --line:#dbe5f1;
+    --good:#2f8f6b;
+    --warn:#c98a3a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:"游ゴシック体","Yu Gothic","YuGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;font-size:15.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px 80px}
+  header.hero{
+    background:linear-gradient(160deg,#24426b 0%,#1f3a5f 60%,#172d4a 100%);
+    color:#fff;padding:54px 26px 46px;text-align:center;
+    border-radius:0 0 28px 28px;margin-bottom:8px;
+  }
+  header.hero .eyebrow{letter-spacing:.18em;font-size:12.5px;opacity:.78;margin-bottom:14px}
+  header.hero h1{font-size:27px;margin:0 0 16px;line-height:1.5;font-weight:800}
+  header.hero p{max-width:660px;margin:0 auto;opacity:.92;font-size:15px}
+  .goalbar{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;
+  }
+  .goalbar span{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    padding:7px 14px;border-radius:999px;font-size:13px;
+  }
+  section{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:26px 26px 22px;margin:18px 0;box-shadow:0 2px 14px rgba(31,58,95,.05);
+  }
+  h2{color:var(--navy);font-size:21px;margin:4px 0 6px;border-left:6px solid var(--pink);padding-left:12px;line-height:1.4}
+  h3{color:var(--navy);font-size:17px;margin:22px 0 8px}
+  h4{color:var(--navy-soft);font-size:15px;margin:16px 0 4px}
+  .lead{color:var(--sub);margin:2px 0 18px;font-size:14px}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0 12px;padding-left:22px}
+  li{margin:5px 0}
+  strong{color:var(--navy)}
+  .pink{color:var(--pink-deep);font-weight:700}
+  /* 週ナビ */
+  .weeknav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+  .weeknav a{
+    flex:1;min-width:130px;text-decoration:none;text-align:center;
+    background:#f3f7fc;border:1px solid var(--line);border-radius:12px;
+    padding:12px 8px;color:var(--navy);font-weight:700;font-size:13.5px;transition:.15s;
+  }
+  .weeknav a:hover{background:var(--navy);color:#fff;transform:translateY(-2px)}
+  .weeknav a small{display:block;font-weight:500;color:var(--sub);font-size:11.5px;margin-top:3px}
+  .weeknav a:hover small{color:rgba(255,255,255,.8)}
+  /* タスクチェック */
+  .task{
+    display:flex;align-items:flex-start;gap:11px;padding:11px 13px;margin:7px 0;
+    background:#f7fafe;border:1px solid var(--line);border-radius:11px;cursor:pointer;transition:.12s;
+  }
+  .task:hover{border-color:var(--pink)}
+  .task input{margin-top:4px;width:17px;height:17px;accent-color:var(--pink-deep);cursor:pointer;flex-shrink:0}
+  .task .t-body{flex:1}
+  .task .t-title{font-weight:700;color:var(--navy)}
+  .task .t-note{font-size:13px;color:var(--sub);margin-top:2px}
+  .task.done{opacity:.55}
+  .task.done .t-title{text-decoration:line-through}
+  .daytag{
+    display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:700;
+    padding:2px 9px;border-radius:6px;margin-right:8px;vertical-align:1px;
+  }
+  /* 進捗バー */
+  .progwrap{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 6px;margin:-4px 0 4px}
+  .progbar{height:12px;background:#dce6f2;border-radius:99px;overflow:hidden}
+  .progbar>div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--pink-deep));transition:width .3s}
+  .progtext{font-size:12.5px;color:var(--sub);text-align:right;margin-top:4px}
+  /* テーブル */
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:#eaf1fa;color:var(--navy);font-weight:700}
+  td .pink{font-weight:700}
+  /* コールアウト */
+  .callout{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14px}
+  .callout.kumiko{background:#fbeef0;border:1px solid #f0d3d8}
+  .callout.kumiko b{color:var(--pink-deep)}
+  .callout.tip{background:#eef6f1;border:1px solid #cfe6da}
+  .callout.warn{background:#fbf3e6;border:1px solid #f0dcb8}
+  .callout .label{font-weight:800;display:block;margin-bottom:4px;font-size:13px;letter-spacing:.03em}
+  .callout.kumiko .label{color:var(--pink-deep)}
+  .callout.tip .label{color:var(--good)}
+  .callout.warn .label{color:var(--warn)}
+  /* 用語カード */
+  .term{border-bottom:1px dashed var(--line);padding:11px 0}
+  .term:last-child{border-bottom:none}
+  .term .w{font-weight:800;color:var(--navy);font-size:15px}
+  .term .r{font-size:12px;color:var(--pink-deep);margin-left:8px;font-weight:700}
+  .term .d{font-size:13.5px;color:var(--ink);margin-top:3px}
+  /* KPI */
+  .kpi-funnel li{margin:9px 0}
+  .footer{text-align:center;color:var(--sub);font-size:12.5px;margin-top:30px}
+  .reset{background:none;border:1px solid var(--line);color:var(--sub);font-size:12px;padding:5px 12px;border-radius:8px;cursor:pointer;margin-left:10px}
+  .reset:hover{border-color:var(--pink);color:var(--pink-deep)}
+  .num{display:inline-flex;width:26px;height:26px;background:var(--pink);color:#fff;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:800;margin-right:8px}
+  a.inline{color:var(--pink-deep);font-weight:700}
+  /* ---- シミュレーター ---- */
+  .sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  @media(max-width:640px){.sim-grid{grid-template-columns:1fr}}
+  .ctrl{background:#f7fafe;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .ctrl label{display:block;font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:7px}
+  .ctrl .val{color:var(--pink-deep);font-weight:800}
+  .seg{display:flex;gap:6px}
+  .seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 4px;font-size:12.5px;cursor:pointer;color:var(--sub);font-family:inherit;transition:.12s}
+  .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+  .seg button:hover{border-color:var(--pink)}
+  input[type=range]{width:100%;accent-color:var(--pink-deep)}
+  .simbtns{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
+  .btn{border:none;border-radius:11px;padding:13px 20px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:.15s}
+  .btn-primary{background:var(--pink-deep);color:#fff}
+  .btn-primary:hover{background:var(--pink);transform:translateY(-1px)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
+  .btn-ghost:hover{border-color:var(--pink)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  .daycard{background:linear-gradient(160deg,#24426b,#1f3a5f);color:#fff;border-radius:14px;padding:16px 18px;margin:14px 0}
+  .daycard .dayttl{font-size:13px;opacity:.8;letter-spacing:.08em}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  @media(max-width:640px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:rgba(255,255,255,.1);border-radius:10px;padding:9px 10px;text-align:center}
+  .stat .k{font-size:11px;opacity:.75}
+  .stat .v{font-size:18px;font-weight:800;margin-top:2px}
+  .coach{border-radius:11px;padding:11px 14px;margin-top:12px;font-size:13.5px;font-weight:600}
+  .coach.ok{background:#eef6f1;color:#247a58;border:1px solid #cfe6da}
+  .coach.bad{background:#fbeceb;color:#b3493f;border:1px solid #f0cfcb}
+  .coach.wait{background:#fbf3e6;color:#a9772a;border:1px solid #f0dcb8}
+  .simlog{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+  .simlog th,.simlog td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+  .simlog th{background:#eaf1fa;color:var(--navy)}
+  .simlog td.win{color:var(--good);font-weight:700}
+  .simlog td.lose{color:var(--pink-deep);font-weight:700}
+  .totalbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .totalbar .tot{flex:1;min-width:120px;background:#f7fafe;border:1px solid var(--line);border-radius:11px;padding:12px;text-align:center}
+  .totalbar .tot .k{font-size:11.5px;color:var(--sub)}
+  .totalbar .tot .v{font-size:20px;font-weight:800;color:var(--navy);margin-top:3px}
+  /* ---- クイズ ---- */
+  .q{background:#f7fafe;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:12px 0}
+  .q .qnum{display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:6px;margin-bottom:8px}
+  .q .qtext{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:10px}
+  .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;margin:7px 0;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);transition:.12s}
+  .opt:hover{border-color:var(--pink)}
+  .opt.correct{background:#eef6f1;border-color:var(--good);color:#247a58;font-weight:700}
+  .opt.wrong{background:#fbeceb;border-color:var(--pink-deep);color:#b3493f}
+  .opt:disabled{cursor:default}
+  .expl{margin-top:9px;font-size:13.5px;background:#fff;border-left:4px solid var(--pink);border-radius:0 8px 8px 0;padding:9px 13px;display:none}
+  .expl.show{display:block}
+  .quizscore{position:sticky;bottom:0;background:var(--navy);color:#fff;border-radius:12px;padding:13px 18px;text-align:center;font-weight:800;font-size:16px;margin-top:14px}
+  /* ---- 用語 暗記モード ---- */
+  .modetab{display:flex;gap:8px;margin:14px 0}
+  .modetab button{flex:1;border:1px solid var(--line);background:#f3f7fc;border-radius:11px;padding:11px;font-family:inherit;font-weight:700;color:var(--navy);cursor:pointer;font-size:14px}
+  .modetab button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .pane{display:none}.pane.on{display:block}
+  /* フラッシュカード */
+  .fcstage{perspective:1200px;max-width:420px;margin:8px auto 4px}
+  .flashcard{position:relative;width:100%;height:210px;cursor:pointer}
+  .fc-inner{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+  .flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+  .fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+  .fc-front{background:linear-gradient(160deg,#24426b,#1f3a5f);color:#fff}
+  .fc-front .abbr{font-size:46px;font-weight:900;letter-spacing:.04em}
+  .fc-front .read{opacity:.8;font-size:14px;margin-top:8px}
+  .fc-front .hint{position:absolute;bottom:14px;font-size:11.5px;opacity:.6}
+  .fc-back{background:#fbeef0;border:2px solid var(--pink);color:var(--ink);transform:rotateY(180deg)}
+  .fc-back .full{font-size:14px;color:var(--pink-deep);font-weight:700;margin-bottom:6px}
+  .fc-back .mean{font-size:17px;font-weight:800;color:var(--navy)}
+  .fc-back .field{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.6}
+  .fcbar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+  .fcbtns{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+  .fcbtns .btn{padding:11px 18px;font-size:14px}
+  .btn-good{background:var(--good);color:#fff}.btn-good:hover{filter:brightness(1.08)}
+  .btn-again{background:#f0dcb8;color:#8a6321}.btn-again:hover{filter:brightness(1.04)}
+  .fcprog{text-align:center;font-size:13px;color:var(--sub);margin-top:8px}
+  .fcdone{text-align:center;background:#eef6f1;border:1px solid #cfe6da;color:#247a58;border-radius:12px;padding:16px;font-weight:700;display:none}
+  /* 特訓クイズ */
+  .tq-card{background:#f7fafe;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .tq-stem{font-size:13px;color:var(--sub)}
+  .tq-q{font-size:34px;font-weight:900;color:var(--navy);margin:6px 0 4px;letter-spacing:.03em}
+  .tq-q.small{font-size:19px;letter-spacing:0;line-height:1.5}
+  .tq-opts{display:grid;gap:8px;margin-top:12px}
+  .tq-opt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:13px;font-family:inherit;font-size:14.5px;cursor:pointer;color:var(--ink);transition:.12s}
+  .tq-opt:hover{border-color:var(--pink)}
+  .tq-opt.correct{background:#eef6f1;border-color:var(--good);color:#247a58;font-weight:700}
+  .tq-opt.wrong{background:#fbeceb;border-color:var(--pink-deep);color:#b3493f}
+  .tq-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:4px 2px 10px}
+  .tq-streak{color:var(--pink-deep);font-weight:800}
+  .tq-next{margin-top:12px}
+  /* ---- 広告ドクター / 計算 / 級認定 ---- */
+  .casebox{background:#f7fafe;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .case-sit{font-size:14.5px;color:var(--ink);background:#fff;border-left:4px solid var(--navy);border-radius:0 8px 8px 0;padding:11px 14px;margin-bottom:12px}
+  .mpills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .mpill{background:#eaf1fa;border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:12.5px;color:var(--navy);font-weight:700}
+  .mpill b{color:var(--pink-deep)}
+  .mpill.bad b{color:#c0392b}
+  .step-label{display:inline-block;background:var(--pink);color:#fff;font-size:11px;font-weight:800;padding:3px 11px;border-radius:7px;margin:6px 0 8px}
+  .dx-step{margin-top:6px}
+  .levelbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+  @media(max-width:520px){.levelbtns{grid-template-columns:1fr}}
+  .levelcard{border:1px solid var(--line);background:#f7fafe;border-radius:13px;padding:15px;text-align:center;cursor:pointer;transition:.15s}
+  .levelcard:hover{border-color:var(--pink);transform:translateY(-2px)}
+  .levelcard .lv{font-size:22px;font-weight:900;color:var(--navy)}
+  .levelcard .lvname{font-size:13px;color:var(--sub);margin-top:3px}
+  .cert{display:none;background:linear-gradient(160deg,#fbeef0,#fff);border:3px double var(--pink);border-radius:16px;padding:26px 22px;text-align:center;margin-top:14px}
+  .cert .crown{font-size:13px;letter-spacing:.2em;color:var(--pink-deep);font-weight:800}
+  .cert .ctitle{font-size:26px;font-weight:900;color:var(--navy);margin:8px 0}
+  .cert .cscore{font-size:15px;color:var(--ink)}
+  .cert .cmsg{font-size:13.5px;color:var(--sub);margin-top:10px}
+  .ringwrap{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0}
+  .pbig{font-size:30px;font-weight:900;color:var(--pink-deep)}
+  /* ---- ABテスト / フック / 実戦演習 ---- */
+  .abrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  .abcard{border:1px solid var(--line);background:#fff;border-radius:13px;padding:15px 12px;text-align:center;transition:.2s}
+  .abcard .abname{font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px}
+  .abcard .big{font-size:26px;font-weight:900;color:var(--pink-deep)}
+  .abcard .sm{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.7}
+  .abcard.win{border-color:var(--good);background:#eef6f1}
+  .abcard.win .big{color:var(--good)}
+  .abcard.lose{opacity:.6}
+  .client-tag{display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:3px 11px;border-radius:7px;margin-bottom:9px}
+  .hook-q{font-size:14px;color:var(--ink);background:#fff;border-left:4px solid var(--pink);border-radius:0 8px 8px 0;padding:10px 13px;margin-bottom:10px}
+  /* ---- スマホ最適化 ---- */
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media(max-width:600px){
+    body{font-size:15px}
+    .wrap{padding:0 12px 60px}
+    header.hero{padding:38px 16px 34px;border-radius:0 0 20px 20px}
+    header.hero h1{font-size:21px}
+    header.hero p{font-size:13.5px}
+    .goalbar span{font-size:12px;padding:6px 11px}
+    section{padding:20px 16px 18px;border-radius:15px}
+    h2{font-size:18px}
+    h3{font-size:15.5px}
+    /* タップしやすく */
+    .seg button{padding:11px 4px;font-size:13px}
+    input[type=range]{height:34px}
+    .task{padding:13px 13px}
+    .task input{width:22px;height:22px}
+    .opt{padding:13px 14px;font-size:14.5px}
+    /* ボタンは縦積み・全幅 */
+    .simbtns{flex-direction:column}
+    .simbtns .btn{width:100%;padding:15px}
+    .btn{font-size:16px}
+    /* 表は横スクロール可能に */
+    table{display:block;overflow-x:auto;white-space:nowrap;font-size:12.5px;-webkit-overflow-scrolling:touch}
+    .simlog{font-size:11.5px}
+    .stat-row{grid-template-columns:repeat(2,1fr)}
+    .weeknav a{min-width:calc(50% - 4px)}
+    .totalbar .tot{min-width:calc(50% - 5px)}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">META ADS CURRICULUM ・ 基礎から実戦まで</div>
+  <h1>知識ゼロから「最高のパフォーマンスを出す<br>広告運用者」になる 4週間カリキュラム</h1>
+  <p>7月から、あなたが自分の手でMeta広告（Facebook / Instagram）を回せるようになるための実践ロードマップ。<br>
+  実際のマーケティングファネル「<strong style="color:#fff">広告 → LP → LINE登録 → ナーチャリング → 面談 → 成約</strong>」に紐づけて学ぶから、学んだ瞬間そのまま現場で使える。</p>
+  <div class="goalbar">
+    <span>1日30〜60分 × 平日</span>
+    <span>4週間で実戦投入</span>
+    <span>用語ゼロ前提</span>
+    <span>困ったとき処方箋つき</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="progwrap">
+    <div class="progbar"><div id="progFill"></div></div>
+    <div class="progtext"><span id="progText">0 / 0 完了</span>
+      <button class="reset" onclick="resetAll()">進捗をリセット</button>
+    </div>
+  </div>
+
+  <!-- ゴール -->
+  <section id="goal">
+    <h2>このカリキュラムのゴール</h2>
+    <p class="lead">「なんとなく触れる」ではなく、「数字を見て自分で判断して、勝てる広告に育てられる」状態を目指す。</p>
+    <p>4週間後、あなたは次の5つができるようになる：</p>
+    <ul>
+      <li><strong>① 広告アカウントを正しく作って、計測（ピクセル/CV）を設定できる</strong> ＝ 数字が嘘をつかない土台</li>
+      <li><strong>② キャンペーンを自分で組んで配信開始できる</strong> ＝ ターゲット・予算・クリエイティブの設計</li>
+      <li><strong>③ 管理画面の数字を読んで「良い/悪い」を判断できる</strong> ＝ CPA・CTR・CVRで会話できる</li>
+      <li><strong>④ 負けてる広告を止めて、勝ってる広告を伸ばせる</strong> ＝ 改善サイクルを回せる</li>
+      <li><strong>⑤ 1登録あたりの獲得単価（CPA）を下げながらスケールできる</strong> ＝ 最高のパフォーマンス</li>
+    </ul>
+    <div class="callout kumiko">
+      <span class="label">あなたの強みを活かす設計にしている</span>
+      あなたはもう「人の心が動く言葉」「刺さるLP・配信文」を作れる人。広告運用で一番難しいのは実はそこ（＝クリエイティブとオファー設計）で、あなたはそこを既に持ってる。だからこのカリキュラムは<b>「数字の読み方」と「管理画面の操作」という"足りない半分"だけを最短で埋める</b>構成にしてある。ゼロからじゃなくて、実は7割できてるところに3割を足すイメージ。
+    </div>
+  </section>
+
+  <!-- 全体ロードマップ -->
+  <section id="map">
+    <h2>4週間ロードマップ（全体像）</h2>
+    <p class="lead">先に全体像。各週をクリックで詳細に飛べる。</p>
+    <nav class="weeknav">
+      <a href="#week1">Week 1<small>仕組み理解と土台作り</small></a>
+      <a href="#week2">Week 2<small>キャンペーン設計と配信</small></a>
+      <a href="#week3">Week 3<small>数字を読む・改善する</small></a>
+      <a href="#week4">Week 4<small>スケールと自動化</small></a>
+    </nav>
+    <div class="callout kumiko" style="margin-top:14px">
+      <span class="label">いじって覚えたいあなたへ ── 手を動かす2つ</span>
+      読むだけじゃ眠くなるよね。下の2つは<b>触って覚える</b>用。先にこっちで遊んでから各週を読むと、用語が一気に腹落ちする。
+    </div>
+    <nav class="weeknav" style="margin-top:8px">
+      <a href="#sim" style="background:#fbeef0;border-color:#f0d3d8;color:#c4707d">▶ 運用シミュレーター<small>7日間、予算とクリエイティブをいじってCPAを攻略</small></a>
+      <a href="#quiz" style="background:#fbeef0;border-color:#f0d3d8;color:#c4707d">▶ クイズ10問<small>用語と判断を即答チェック、解説つき</small></a>
+      <a href="#memorize" style="background:#fbeef0;border-color:#f0d3d8;color:#c4707d">▶ 用語 暗記モード<small>CVR・CPA…35略語をカード＆特訓で覚える</small></a>
+      <a href="#doctor" style="background:#fbeef0;border-color:#f0d3d8;color:#c4707d">▶ 広告ドクター<small>24症例：数字を見て診断→処方</small></a>
+      <a href="#drill" style="background:#fbeef0;border-color:#f0d3d8;color:#c4707d">▶ 数字特訓ドリル<small>CPA・ROASを計算、無限に出る</small></a>
+      <a href="#exam" style="background:#fbeef0;border-color:#f0d3d8;color:#c4707d">▶ 級認定テスト<small>3級/2級/1級/修了試験、66問・認定証</small></a>
+    </nav>
+    <table>
+      <tr><th>週</th><th>テーマ</th><th>到達点</th><th>あなたの現場で言うと</th></tr>
+      <tr><td><strong>Week 1</strong></td><td>広告の仕組み・用語・計測の土台</td><td>アカウント構造を理解し、ピクセルとCVを設定できる</td><td>「LINE登録1件を正しく数える」準備</td></tr>
+      <tr><td><strong>Week 2</strong></td><td>キャンペーン設計・ターゲット・配信</td><td>自分で1本キャンペーンを組んで配信開始</td><td>勉強会・セミナーの集客広告を出稿</td></tr>
+      <tr><td><strong>Week 3</strong></td><td>数字の読み方・KPI・改善サイクル</td><td>毎日の数字を見て止める/伸ばすを判断</td><td>「CPA高い広告を切って勝ち広告に寄せる」</td></tr>
+      <tr><td><strong>Week 4</strong></td><td>ABテスト・スケール・自動化・レポート</td><td>勝ちパターンを増やしながら予算を増やせる</td><td>「月50人成約」を広告から逆算で回す</td></tr>
+    </table>
+  </section>
+
+  <!-- WEEK 1 -->
+  <section id="week1">
+    <h2><span class="num">1</span>Week 1 — 広告の仕組み・用語・計測の土台</h2>
+    <p class="lead">最初の週は「触る」より「分かる」。ここで土台を間違えると後で全部ズレるので、丁寧にいく。</p>
+
+    <h3>この週で腹落ちさせること</h3>
+    <ul>
+      <li><strong>Meta広告は「オークション」</strong>：広告枠を秒単位で競り落としてる。お金だけじゃなく「ユーザーが反応しそうか（広告の質）」も勝敗に効く。だから<span class="pink">良いクリエイティブ＝安く配信できる</span>。あなたの得意分野がそのまま武器になる理由。</li>
+      <li><strong>アカウントは3階層</strong>：キャンペーン（目的）→ 広告セット（誰に・いくらで）→ 広告（見せるもの）。この3層を体に入れる。</li>
+      <li><strong>計測（ピクセル/CV API）が全ての土台</strong>：「LINE登録された」をMetaに教えないと、Metaは"登録しそうな人"を探せない。ここが運用の心臓。</li>
+    </ul>
+
+    <h4>アカウントの3階層（最重要・暗記レベルで）</h4>
+    <table>
+      <tr><th>階層</th><th>決めること</th><th>現場での例</th></tr>
+      <tr><td><strong>① キャンペーン</strong></td><td>目的（何を最適化する？）</td><td>「コンバージョン＝LINE登録」を選ぶ</td></tr>
+      <tr><td><strong>② 広告セット</strong></td><td>誰に・予算・配信先・期間</td><td>25-44歳女性／日2万円／Instagram</td></tr>
+      <tr><td><strong>③ 広告</strong></td><td>実際に見せる画像・動画・文章</td><td>受講生の方バナー＋共感コピー</td></tr>
+    </table>
+
+    <h3>今週のタスク</h3>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">月</span>Meta広告マネージャ（business.facebook.com）にログインし、画面を一周見る</div><div class="t-note">どこに何があるか「迷子マップ」を作る感覚で。左メニュー・キャンペーン一覧・列のカスタマイズ場所だけ覚える。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">月</span>3階層（キャンペーン→広告セット→広告）を声に出して説明できるようにする</div><div class="t-note">人に説明できたら理解できた証拠。エンジニア担当やAI担当者に説明してみる。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">火</span>用語集（このページ下部）を読んで、10個の基本用語を覚える</div><div class="t-note">CPA・CTR・CVR・CPM・ROAS・インプレッション・リーチ・フリークエンシー・CPC・予算。意味だけでOK、計算は後で。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">水</span>Metaピクセル / コンバージョンAPIが入っているか確認する</div><div class="t-note">既存の広告アカウントなら入っている可能性大。イベントマネージャで「LINE登録」イベントが発火しているかエンジニア担当に確認。ここが弱いと運用は始まらない。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">木</span>「コンバージョンイベント＝LINE登録（CompleteRegistration等）」が正しく計測されているか確認</div><div class="t-note">過去7日でイベントが発火していればOK。発火0なら設定漏れ＝最優先で直す対象。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">金</span>既存（過去）の自社広告の数字を1つ開いて、用語を当てはめて読む</div><div class="t-note">「この広告はCPM○円、CTR○%、CPA○円か」と実データで用語を確認。生きた教材は自社の過去データ。</div></div></div>
+
+    <div class="callout tip">
+      <span class="label">今週の合格ライン</span>
+      ① 3階層を説明できる ② 用語10個が分かる ③「うちのLINE登録がちゃんと計測されてるか」をYes/Noで答えられる。この3つができたらWeek 2へ。
+    </div>
+    <div class="callout warn">
+      <span class="label">つまずきポイント</span>
+      ピクセル/CV設定は技術が絡むので、ここはエンジニア担当と一緒にやるのが正解。あなたが全部一人でやる必要はない。「計測が正しいか"判断"できる」だけで運用者として十分。
+    </div>
+  </section>
+
+  <!-- WEEK 2 -->
+  <section id="week2">
+    <h2><span class="num">2</span>Week 2 — キャンペーン設計・ターゲット・配信</h2>
+    <p class="lead">いよいよ自分で1本組んで出す週。最初は小さい予算で「出せた」を体験するのがゴール。完璧じゃなくていい。</p>
+
+    <h3>覚える設計の型（勝ちパターン）</h3>
+    <table>
+      <tr><th>設定項目</th><th>最初はこれを選ぶ</th><th>理由</th></tr>
+      <tr><td>キャンペーン目的</td><td><span class="pink">売上（コンバージョン）</span></td><td>LINE登録を最適化させるため。「トラフィック」目的だと安いクリックは来るが登録しない人ばかり集まる。</td></tr>
+      <tr><td>予算管理</td><td>キャンペーン予算（Advantage+ / CBO）</td><td>Metaに予算配分を任せると勝ち広告セットに自動で寄せてくれる。最初はこれが楽で強い。</td></tr>
+      <tr><td>オーディエンス</td><td>広め（Advantage+オーディエンス or 年齢性別だけ指定）</td><td>2024年以降、Metaは絞りすぎより「広く投げてAIに探させる」方が強い。あなたの直感で絞りたい気持ちは一旦預ける。</td></tr>
+      <tr><td>配置</td><td>Advantage+ 配置（自動）</td><td>Instagram/FB/Reels等、どこが当たるかAIに探させる。</td></tr>
+      <tr><td>クリエイティブ</td><td>画像 or 動画を3〜5本</td><td>1本勝負はギャンブル。複数入れてMetaに勝者を選ばせる。</td></tr>
+    </table>
+
+    <div class="callout kumiko">
+      <span class="label">あなたが一番強いのはここ</span>
+      ターゲット設定は今のMetaでは「広めが正解」になってきていて、運用者が神経を使う場所じゃなくなった。<b>勝敗を分けるのはクリエイティブ（バナー・動画・1行目のコピー）とLP・オファー</b>。＝あなたの専門領域そのもの。だから「ターゲットは広く・クリエイティブで勝つ」が、あなたにとって最強の戦い方になる。
+    </div>
+
+    <h3>今週のタスク</h3>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">月</span>「目的＝コンバージョン」でテストキャンペーンを1本作る（まだ配信オフ）</div><div class="t-note">下書きでOK。3階層を実際に自分の手で作る体験が目的。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">火</span>広告セットで「最適化＝LINE登録」「年齢25-49女性」「日予算少額」を設定</div><div class="t-note">最初の予算は怖くない額（例：日2,000〜5,000円）。学習用と割り切る。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">水</span>既存の勝ちバナー（受講生の方等）＋コピーを広告として3本入れる</div><div class="t-note">memoryにある勝ちクリエイティブを流用。新規制作不要、手持ちで組む。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">木</span>プレビューでInstagram/FB上での見え方を確認 → 配信オン</div><div class="t-note">スマホ実機でどう見えるか必ず確認。1行目が切れてないか、画像の文字が小さすぎないか。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">金</span>配信開始から24時間、数字を「触らずに」観察する</div><div class="t-note">初日にいじるのは厳禁（後述の"学習期間"）。グッと我慢して見るだけ。これも訓練。</div></div></div>
+
+    <div class="callout warn">
+      <span class="label">最重要ルール：学習期間（さわらない我慢）</span>
+      配信開始直後、Metaは「どんな人が登録するか」を学習中。この時期に予算やターゲットをいじると<strong>学習がリセットされて毎回ふりだしに戻る</strong>。目安は<span class="pink">配信開始から3〜4日 or CV50件まで</span>はいじらない。あなたは反応が見たくて触りたくなるタイプだと思うけど、ここは「待つのも運用」。
+    </div>
+    <div class="callout tip">
+      <span class="label">今週の合格ライン</span>
+      自分の手でキャンペーンを1本作って配信オンにできた。これだけで100点。数字が悪くても気にしない（学習中だから）。「出せた」が今週の勝利。
+    </div>
+  </section>
+
+  <!-- WEEK 3 -->
+  <section id="week3">
+    <h2><span class="num">3</span>Week 3 — 数字の読み方・KPI・改善サイクル</h2>
+    <p class="lead">ここが運用者の本体。「どの数字を見て、何を判断し、どう動くか」。一生使うスキル。</p>
+
+    <h3>見るべき数字は実は5つだけ</h3>
+    <p>管理画面には何十も列があるけど、毎日見るのはこの5つでいい。</p>
+    <table>
+      <tr><th>指標</th><th>意味（小学生レベル）</th><th>どこを直すサインか</th></tr>
+      <tr><td><strong>CPA</strong><br><small>獲得単価</small></td><td>LINE登録1件にいくらかかったか</td><td><span class="pink">最重要。</span>これが目標より高い＝赤字方向。全ての判断の主役。</td></tr>
+      <tr><td><strong>CTR</strong><br><small>クリック率</small></td><td>広告を見た人のうち何%が押したか</td><td>低い＝<strong>クリエイティブが弱い</strong>（画像・1行目）。あなたの出番。</td></tr>
+      <tr><td><strong>CVR</strong><br><small>登録率</small></td><td>LPに来た人のうち何%が登録したか</td><td>低い＝<strong>LPかオファーが弱い</strong>。広告じゃなくLPを直す。</td></tr>
+      <tr><td><strong>CPM</strong><br><small>表示単価</small></td><td>1,000回表示するのにいくらか</td><td>高い＝広告の質が低い or 競合が多い。クリエイティブ刷新のサイン。</td></tr>
+      <tr><td><strong>フリークエンシー</strong></td><td>同じ人に平均何回見せたか</td><td>3〜4超え＝飽きられてる（広告疲労）。新クリエイティブ投入のサイン。</td></tr>
+    </table>
+
+    <h3>「どこが悪いか」を切り分ける思考フロー</h3>
+    <p>CPAが高い（登録が高くつく）とき、犯人は2人しかいない。順番に疑う：</p>
+    <ul>
+      <li><strong>CTRが低い → 犯人は広告（クリエイティブ）</strong>：そもそも押されてない。画像・動画・1行目コピーを変える。<span class="pink">＝あなたの得意領域</span></li>
+      <li><strong>CTRは高いのにCVRが低い → 犯人はLP/オファー</strong>：押してるのに登録しない＝広告とLPの言ってることがズレてる、LPが弱い、特典が弱い。</li>
+    </ul>
+    <div class="callout tip">
+      <span class="label">これが運用の9割</span>
+      「CPA高い → CTRとCVRどっち？ → 広告かLPか特定 → そこだけ直す」。この切り分けができるだけで、勘で全部いじる初心者とは別次元。あなたはコピーもLPも作れるから、特定さえできれば改善打ち手は全部自前で打てる。
+    </div>
+
+    <h3>改善サイクル（毎日10分でいい）</h3>
+    <ol>
+      <li><strong>朝、5指標を見る</strong>（特にCPA）</li>
+      <li><strong>負けてる広告を見つける</strong>：CPAが目標の1.5倍超え＆十分配信されたもの → 停止候補</li>
+      <li><strong>勝ってる広告を見つける</strong>：CPAが目標以下で安定 → 予算を少し増やす候補</li>
+      <li><strong>1日1アクションまで</strong>：いじりすぎ厳禁。学習が安定しない。</li>
+    </ol>
+
+    <h3>今週のタスク</h3>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">月</span>管理画面の「列」を5指標（CPA/CTR/CVR/CPM/フリークエンシー）に整える</div><div class="t-note">列をカスタマイズして保存。毎朝この画面を開くだけにする。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">火</span>Week2で出した広告のCPAを計算し、目標CPAと比べる</div><div class="t-note">目標CPAの決め方は下の「KPI早見表」参照。自社のファネルから逆算する。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">水</span>切り分けフロー（CTR→CVR）を実データでやってみる</div><div class="t-note">「うちの広告、犯人は広告？LP？」を自分の言葉で結論づける。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">木</span>負けてる広告を1つ停止する（実際に手を動かす）</div><div class="t-note">「止める」決断の練習。情が湧くけど数字で切る。これも運用者の筋肉。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">金</span>勝ってる広告セットの予算を20%だけ増やす</div><div class="t-note">一気に倍にしない（学習リセット）。20%ずつが鉄則。「スケールの作法」を体で覚える。</div></div></div>
+
+    <div class="callout warn">
+      <span class="label">よくある事故</span>
+      ① CPAが高いからって配信3時間で止める → まだ学習中。最低1〜2日は見る。<br>
+      ② 予算を一気に倍にする → 学習リセットでCPA悪化。増やすなら20%ずつ。<br>
+      ③ 毎日全部いじる → 何が効いたか永遠に分からない。1日1アクション。
+    </div>
+  </section>
+
+  <!-- WEEK 4 -->
+  <section id="week4">
+    <h2><span class="num">4</span>Week 4 — ABテスト・スケール・自動化・レポート</h2>
+    <p class="lead">最後は「勝ちを増やしながら大きくする」週。ここまで来たら、もう運用者を名乗っていい。</p>
+
+    <h3>① クリエイティブABテスト（あなたの主戦場）</h3>
+    <p>広告で一番伸びしろがあるのはクリエイティブ。優れたナーチャリングと同じ発想で「圧弱め／圧強め」のように<strong>1要素だけ変えて勝負させる</strong>。</p>
+    <ul>
+      <li><strong>テストする順番</strong>：①1行目コピー（フック）→ ②画像/動画 → ③オファー（特典）。効果が大きい順。</li>
+      <li><strong>1回に1要素だけ変える</strong>：全部変えると何が効いたか分からない。配信文ABテストと全く同じ思想。</li>
+      <li><strong>勝者を「型」として残す</strong>：勝ちフックはmemoryに蓄積 → 次の広告の初速が上がる。</li>
+    </ul>
+
+    <h3>② スケール（大きくする）の作法</h3>
+    <table>
+      <tr><th>やり方</th><th>方法</th><th>注意</th></tr>
+      <tr><td>縦スケール</td><td>勝ち広告セットの予算を20%ずつ増やす</td><td>増やすと一時的にCPAが上がることがある。数日見て判断。</td></tr>
+      <tr><td>横スケール</td><td>勝ちクリエイティブを別オーディエンスに複製</td><td>類似オーディエンス（登録者に似た人）が鉄板。</td></tr>
+      <tr><td>クリエイティブ補充</td><td>フリークエンシーが上がる前に新作を投入</td><td>勝ってても飽きられる。常に2〜3本仕込んでおく。</td></tr>
+    </table>
+
+    <h3>③ 簡単な自動化ルール</h3>
+    <p>Metaの「自動ルール」で、見張りを半自動化できる（あなたの手を空ける）：</p>
+    <ul>
+      <li>「CPAが目標の2倍を超えたら自動で一時停止して通知」</li>
+      <li>「フリークエンシーが4を超えたら通知」</li>
+      <li>これで"事故の見逃し"が減る。自動化の発想を広告にも。</li>
+    </ul>
+
+    <h3>④ レポート（週次で振り返る）</h3>
+    <p>毎週金曜、これだけ記録する → 改善が積み上がる：</p>
+    <ul>
+      <li>今週の合計：登録数 / 平均CPA / 使った金額</li>
+      <li>勝ったクリエイティブ / 負けたクリエイティブ</li>
+      <li>来週の打ち手1つ</li>
+    </ul>
+
+    <h3>今週のタスク</h3>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">月</span>1行目コピー違いのABテストを2パターン同時配信</div><div class="t-note">画像は同じ、1行目だけ変える。あなたのライティング力をデータで証明する週。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">火</span>登録者の類似オーディエンス（1%）を作って横スケール</div><div class="t-note">既存LINE登録者リストから「似た人」をMetaに探させる。CV母数があれば強力。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">水</span>自動ルールを1つ設定（CPA2倍で自動停止＋通知）</div><div class="t-note">事故防止の保険。設定しておけば寝てても守れる。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">木</span>勝ち広告の予算を20%増やして、翌日CPAの変化を見る</div><div class="t-note">スケール時のCPA挙動を体感。これが分かれば予算を任されても回せる。</div></div></div>
+    <div class="task"><input type="checkbox"><div class="t-body"><div class="t-title"><span class="daytag">金</span>週次レポートを書く（登録数/CPA/勝ち負け/来週の1手）</div><div class="t-note">この習慣が運用者を上達させる。Slackに自分用で投げる運用でOK。</div></div></div>
+
+    <div class="callout kumiko">
+      <span class="label">4週間終わったあなたは</span>
+      <b>「ターゲットは広く投げて、クリエイティブとオファーで勝ち、数字を見て切り分け、勝ちを20%ずつスケールする」</b>運用者になっている。これは外注の運用代行より強い。なぜなら、広告で一番難しい「刺さる言葉とLP」を自分で作れる人が、数字も読めるようになるから。＝代行に出すより、あなた本人が回す方がパフォーマンスが出る構造。
+    </div>
+  </section>
+
+  <!-- シミュレーター -->
+  <section id="sim">
+    <h2>運用シミュレーター ── 14日間でCPAを攻略せよ</h2>
+    <p class="lead">本物のお金は使わない疑似管理画面。予算・ターゲット・クリエイティブ・LPをいじって「1日進める」を押すと、リアルな挙動で数字が返ってくる。<strong>目標：14日間で目標CPA以下を保ちながら、登録数を最大化する。</strong></p>
+
+    <div class="callout kumiko">
+      <span class="label">遊び方</span>
+      ① 4つの設定をいじる ② <b>「1日進める」</b>を押す ③ 返ってきた数字とコーチのコメントを見る ④ 設定を直してまた進める。これを7日繰り返す。<br>
+      <b>ワナを仕込んである：</b>初日からCPAが悪くても焦って大きくいじると"学習リセット"でかえって悪化する。Week2-3で習う「待つ」「20%ずつ」を、ここで痛い目にあって覚えるのが狙い。
+    </div>
+
+    <div class="sim-grid">
+      <div class="ctrl">
+        <label>日予算 <span class="val" id="vBudget">5,000</span> 円/日</label>
+        <input type="range" id="sBudget" min="2000" max="30000" step="1000" value="5000">
+      </div>
+      <div class="ctrl">
+        <label>ターゲットの広さ</label>
+        <div class="seg" id="sAud">
+          <button data-v="narrow">狭く絞る</button>
+          <button data-v="standard" class="on">標準</button>
+          <button data-v="broad">広く任せる</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label>クリエイティブの強さ <small style="font-weight:400;color:var(--sub)">（画像・1行目）</small></label>
+        <div class="seg" id="sCre">
+          <button data-v="weak">弱い</button>
+          <button data-v="mid" class="on">普通</button>
+          <button data-v="strong">強い</button>
+        </div>
+      </div>
+      <div class="ctrl">
+        <label>LP・オファーの強さ <small style="font-weight:400;color:var(--sub)">（特典）</small></label>
+        <div class="seg" id="sOff">
+          <button data-v="weak">弱い</button>
+          <button data-v="mid" class="on">普通</button>
+          <button data-v="strong">強い</button>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl" style="margin-bottom:12px">
+      <label>目標CPA（登録1件いくらまでOK？） <span class="val" id="vTarget">700</span> 円</label>
+      <input type="range" id="sTarget" min="300" max="1500" step="50" value="700">
+    </div>
+
+    <div class="simbtns">
+      <button class="btn btn-primary" id="btnDay">▶ 1日進める（Day <span id="nextDay">1</span>）</button>
+      <button class="btn btn-ghost" id="btnReset">最初からやり直す</button>
+    </div>
+
+    <div id="dayOut"></div>
+
+    <div id="simSummary" style="display:none">
+      <h3 style="margin-top:18px">14日間の通信簿</h3>
+      <table class="simlog" id="simLog"></table>
+      <div class="totalbar">
+        <div class="tot"><div class="k">累計登録</div><div class="v" id="totReg">0</div></div>
+        <div class="tot"><div class="k">平均CPA</div><div class="v" id="totCpa">¥0</div></div>
+        <div class="tot"><div class="k">使った金額</div><div class="v" id="totSpend">¥0</div></div>
+        <div class="tot"><div class="k">判定</div><div class="v" id="totGrade">-</div></div>
+      </div>
+      <div id="finalCoach" class="coach" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- クイズ -->
+  <section id="quiz">
+    <h2>クイズ10問 ── 用語と判断を即答チェック</h2>
+    <p class="lead">押すとすぐ正解・不正解＋解説が出る。間違えてOK、解説で覚えるのが目的。全問解くとスコアが出る。</p>
+    <div id="quizBox"></div>
+    <div class="quizscore" id="quizScore">0 / 10 解答 ・ 正解 0</div>
+  </section>
+
+  <!-- 用語 暗記モード -->
+  <section id="memorize">
+    <h2>広告用語 暗記モード ── CVR・CPA…略語を体に入れる</h2>
+    <p class="lead">現場で飛び交うローマ字の略語を、いじって覚える。① カードをめくって覚える → ② 特訓クイズで定着、の順がおすすめ。</p>
+    <div class="modetab">
+      <button id="tabFlash" class="on">① フラッシュカード</button>
+      <button id="tabTrain">② 略語特訓クイズ</button>
+    </div>
+
+    <!-- フラッシュカード -->
+    <div id="paneFlash" class="pane on">
+      <p class="lead" style="text-align:center">カードを<strong>タップでめくる</strong>。意味が言えたら「覚えた」、あやしければ「もう一回」。"もう一回"が無くなるまで回るよ。</p>
+      <div class="fcstage">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-inner">
+            <div class="fc-face fc-front">
+              <div class="abbr" id="fcAbbr">CVR</div>
+              <div class="read" id="fcRead"></div>
+              <div class="hint">タップで答え ▶</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="full" id="fcFull"></div>
+              <div class="mean" id="fcMean"></div>
+              <div class="field" id="fcField"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fcbtns">
+        <button class="btn btn-again" id="fcAgain">もう一回</button>
+        <button class="btn btn-good" id="fcGood">覚えた ✓</button>
+      </div>
+      <div class="fcprog" id="fcProg"></div>
+      <div class="fcbtns" style="margin-top:6px">
+        <button class="btn btn-ghost" id="fcShuffle" style="padding:9px 16px;font-size:13px">シャッフル＆最初から</button>
+      </div>
+      <div class="fcdone" id="fcDone">◎ 全部「覚えた」！この調子で特訓クイズへ→</div>
+    </div>
+
+    <!-- 特訓クイズ -->
+    <div id="paneTrain" class="pane">
+      <div class="modetab" style="margin-bottom:10px">
+        <button id="dirA" class="on" style="font-size:13px">略語 → 意味</button>
+        <button id="dirB" style="font-size:13px">意味 → 略語</button>
+      </div>
+      <div class="tq-meta">
+        <span>第 <span id="tqNo">1</span> 問</span>
+        <span>連続正解 <span class="tq-streak" id="tqStreak">0</span> ・ 最高 <span id="tqBest">0</span></span>
+      </div>
+      <div class="tq-card">
+        <div class="tq-stem" id="tqStem">この略語の意味は？</div>
+        <div class="tq-q" id="tqQ">CVR</div>
+        <div class="tq-opts" id="tqOpts"></div>
+        <div class="tq-next"><button class="btn btn-primary" id="tqNext" style="display:none;padding:11px 22px;font-size:14px">次の問題 ▶</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 広告ドクター -->
+  <section id="doctor">
+    <h2>広告ドクター ── 数字を見て「診断→処方」を当てる</h2>
+    <p class="lead">運用の本体は「この数字、何が悪い？どう直す？」の判断。実際の症例カルテが出るので、①診断（犯人は誰か）②処方（打ち手）を2段で当てる。間違えても解説で覚える。</p>
+    <div class="casebox" id="caseBox">
+      <div class="case-sit" id="caseSit"></div>
+      <div class="mpills" id="caseMetrics"></div>
+      <div class="dx-step" id="stepDx">
+        <span class="step-label">STEP 1 ・ 診断</span>
+        <div style="font-weight:700;color:var(--navy);margin-bottom:8px">この広告、一番の問題はどこ？</div>
+        <div class="tq-opts" id="dxOpts"></div>
+      </div>
+      <div class="dx-step" id="stepRx" style="display:none">
+        <span class="step-label">STEP 2 ・ 処方</span>
+        <div style="font-weight:700;color:var(--navy);margin-bottom:8px">じゃあ、何をする？</div>
+        <div class="tq-opts" id="rxOpts"></div>
+      </div>
+      <div class="expl" id="caseExpl"></div>
+      <div class="tq-next"><button class="btn btn-primary" id="caseNext" style="display:none;padding:11px 22px;font-size:14px">次のカルテ ▶</button></div>
+    </div>
+    <div class="tq-meta" style="margin-top:10px"><span>カルテ <span id="caseNo">1</span></span><span>正答 <span class="tq-streak" id="caseScore">0</span> / <span id="caseDone">0</span></span></div>
+  </section>
+
+  <!-- 数字特訓ドリル -->
+  <section id="drill">
+    <h2>数字特訓ドリル ── CPA・CVR・ROASを自分で計算</h2>
+    <p class="lead">数字が読めると運用は一気にラクになる。毎回ランダムな数字で問題が出るから、無限に練習できる。暗算でOK、4択から選ぶ。</p>
+    <div class="tq-meta"><span>第 <span id="drNo">1</span> 問</span><span>連続正解 <span class="tq-streak" id="drStreak">0</span> ・ 最高 <span id="drBest">0</span></span></div>
+    <div class="tq-card">
+      <div class="tq-stem" id="drStem">計算してみよう</div>
+      <div class="tq-q small" id="drQ"></div>
+      <div class="tq-opts" id="drOpts"></div>
+      <div class="expl" id="drExpl" style="text-align:left"></div>
+      <div class="tq-next"><button class="btn btn-primary" id="drNext" style="display:none;padding:11px 22px;font-size:14px">次の問題 ▶</button></div>
+    </div>
+    <div class="callout tip" style="margin-top:12px">
+      <span class="label">覚える公式はこれだけ</span>
+      CPA＝広告費÷登録数 ／ CVR＝登録÷訪問 ／ CTR＝クリック÷表示 ／ ROAS＝売上÷広告費 ／ 必要予算＝目標登録×目標CPA。この5本で運用の計算は全部まわる。
+    </div>
+  </section>
+
+  <!-- 級認定テスト -->
+  <section id="exam">
+    <h2>級認定テスト ── 3級・2級・1級で実力チェック</h2>
+    <p class="lead">問題プールから毎回ランダムで10問出題。<strong>7問正解で合格＝認定証</strong>。何度でも挑戦できる。3級（基礎）→2級（実戦判断）→1級（応用・計算）の順で昇級しよう。</p>
+    <div class="levelbtns" id="levelPick">
+      <div class="levelcard" data-lv="3"><div class="lv">3級</div><div class="lvname">基礎用語・仕組み</div></div>
+      <div class="levelcard" data-lv="2"><div class="lv">2級</div><div class="lvname">実戦の判断・切り分け</div></div>
+      <div class="levelcard" data-lv="1"><div class="lv">1級</div><div class="lvname">応用・数字・スケール</div></div>
+      <div class="levelcard" data-lv="0" style="grid-column:1/-1;background:linear-gradient(160deg,#fbeef0,#fff);border-color:var(--pink)"><div class="lv" style="color:var(--pink-deep)">修了試験</div><div class="lvname">全範囲ミックス20問・16問で修了証</div></div>
+    </div>
+    <div id="examRun" style="display:none">
+      <div class="tq-meta"><span><span id="exLv"></span> ・ 第 <span id="exNo">1</span>/<span id="exTot">10</span> 問</span><span>正解 <span class="tq-streak" id="exScore">0</span></span></div>
+      <div class="tq-card">
+        <div class="tq-q small" id="exQ"></div>
+        <div class="tq-opts" id="exOpts"></div>
+        <div class="expl" id="exExpl" style="text-align:left"></div>
+        <div class="tq-next"><button class="btn btn-primary" id="exNext" style="display:none;padding:11px 22px;font-size:14px">次へ ▶</button></div>
+      </div>
+    </div>
+    <div class="cert" id="cert">
+      <div class="crown">META ADS ・ 修了認定証</div>
+      <div class="ctitle" id="certTitle"></div>
+      <div class="cscore" id="certScore"></div>
+      <div class="cmsg" id="certMsg"></div>
+      <div class="fcbtns" style="margin-top:14px">
+        <button class="btn btn-ghost" id="certRetry" style="padding:10px 18px;font-size:13px">もう一度挑戦</button>
+        <button class="btn btn-ghost" id="certBack" style="padding:10px 18px;font-size:13px">級を選び直す</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABテスト判定道場 -->
+  <section id="abtest">
+    <h2>ABテスト判定道場 ── 「どっち残す？」を見極める</h2>
+    <p class="lead">2つの広告を同時に回した結果が出る。<strong>勝ってる方を残す</strong>のが基本だけど、データが少ないと"たまたま"を勝者と勘違いする。A・B・「まだ判断できない（データ不足）」の3択で当てよう。</p>
+    <div class="casebox">
+      <div style="text-align:center;font-weight:700;color:var(--navy);margin-bottom:4px">同じ予算で2本のクリエイティブをテスト中。結果はこちら：</div>
+      <div class="abrow" id="abRow"></div>
+      <div style="font-weight:700;color:var(--navy);text-align:center;margin:6px 0 10px">この時点で、どうする？</div>
+      <div class="tq-opts" id="abOpts"></div>
+      <div class="expl" id="abExpl" style="text-align:left"></div>
+      <div class="tq-next"><button class="btn btn-primary" id="abNext" style="display:none;padding:11px 22px;font-size:14px">次のテスト ▶</button></div>
+    </div>
+    <div class="tq-meta" style="margin-top:10px"><span>第 <span id="abNo">1</span> 問</span><span>連続正解 <span class="tq-streak" id="abStreak">0</span> ・ 最高 <span id="abBest">0</span></span></div>
+    <div class="callout tip" style="margin-top:12px">
+      <span class="label">道場の教え</span>
+      勝者を決めていいのは「①両方そこそこ登録が貯まった（目安：各15件以上）かつ ②差がハッキリ大きい」とき。登録が数件しかない／差が小さいうちは<strong>「まだ判断できない」が正解</strong>。早すぎる勝者判定はお金を捨てる。
+    </div>
+  </section>
+
+  <!-- フック道場 -->
+  <section id="hook">
+    <h2>フック道場 ── 配信1行目、一番開かれるのは？</h2>
+    <p class="lead">広告も配信も、勝負は<strong>1行目（フック）</strong>。LINEのサムネで見えるのも、広告で最初に目に入るのもここ。3択から「一番開封される1行目」を選ぼう。優れたライティング原則がそのまま採点基準。</p>
+    <div class="casebox">
+      <div class="hook-q" id="hookScene"></div>
+      <div class="tq-opts" id="hookOpts"></div>
+      <div class="expl" id="hookExpl" style="text-align:left"></div>
+      <div class="tq-next"><button class="btn btn-primary" id="hookNext" style="display:none;padding:11px 22px;font-size:14px">次のお題 ▶</button></div>
+    </div>
+    <div class="tq-meta" style="margin-top:10px"><span>お題 <span id="hookNo">1</span></span><span>正答 <span class="tq-streak" id="hookScore">0</span> / <span id="hookDone">0</span></span></div>
+  </section>
+
+  <!-- 実戦演習（業種別） -->
+  <section id="merone">
+    <h2>実戦演習（業種別） ── 自社クライアントで設計判断</h2>
+    <p class="lead">学んだことを実際の現場に直結させる。業種の異なる案件それぞれの広告設計で「どっちが正解？」を選ぶ。自社ノウハウの最終確認でもある。</p>
+    <div class="casebox">
+      <div id="mrTag"></div>
+      <div class="case-sit" id="mrScene"></div>
+      <div style="font-weight:700;color:var(--navy);margin-bottom:8px" id="mrQ"></div>
+      <div class="tq-opts" id="mrOpts"></div>
+      <div class="expl" id="mrExpl" style="text-align:left"></div>
+      <div class="tq-next"><button class="btn btn-primary" id="mrNext" style="display:none;padding:11px 22px;font-size:14px">次の案件 ▶</button></div>
+    </div>
+    <div class="tq-meta" style="margin-top:10px"><span>案件 <span id="mrNo">1</span></span><span>正答 <span class="tq-streak" id="mrScore">0</span> / <span id="mrDone">0</span></span></div>
+  </section>
+
+  <!-- KPI早見表 -->
+  <section id="kpi">
+    <h2>あなたのファネル × 目標KPI早見表</h2>
+    <p class="lead">「目標CPA（登録単価）をいくらに置くか」は、ファネルの後ろ（成約・LTV）から逆算して決める。勘で決めない。</p>
+
+    <h3>逆算の考え方（埋めて使う）</h3>
+    <ul class="kpi-funnel">
+      <li><strong>1. 成約1件の価値</strong>：例 高単価スクールの入会単価 = <span class="pink">20万円</span>（実例）</li>
+      <li><strong>2. 登録→成約率</strong>：LINE登録から最終成約まで何%？（例 2〜4%なら、登録25〜50件で1成約）</li>
+      <li><strong>3. 1成約にかけられる広告費</strong>：粗利の範囲で決める（例 2万円までなら、登録25件で2万 → 登録1件=800円が損益分岐）</li>
+      <li><strong>4. 目標CPA</strong>：損益分岐より低く置く（例 <span class="pink">登録1件 500〜700円</span>を目標に運用）</li>
+    </ul>
+    <div class="callout warn">
+      <span class="label">ここはあなたの実データで埋める</span>
+      上の数字は仮。実際は各クライアント（業種の異なる複数スクール）でファネルの転換率も単価も違う。<strong>クライアントごとに目標CPAを1つ持つ</strong>のが正解。Week3でこの表を自社データで完成させる。
+    </div>
+
+    <h3>健全さの目安（業界一般・絞り込み用）</h3>
+    <table>
+      <tr><th>指標</th><th>「だいたい健全」の目安</th><th>これを下回ったら見直し</th></tr>
+      <tr><td>CTR（リンククリック率）</td><td>1.0%以上</td><td>0.7%未満 → クリエイティブ刷新</td></tr>
+      <tr><td>CPM</td><td>商材・時期による（自社の平常値を基準に）</td><td>平常の1.5倍 → 広告の質低下を疑う</td></tr>
+      <tr><td>フリークエンシー</td><td>3未満</td><td>4超え → 新クリエイティブ投入</td></tr>
+      <tr><td>LP→登録CVR</td><td>10%以上あれば優秀</td><td>5%未満 → LP/オファー見直し</td></tr>
+      <tr><td>CPA（登録単価）</td><td>逆算した目標CPA以下</td><td>目標の1.5倍超 → 切り分けて改善</td></tr>
+    </table>
+    <p class="lead">※数値はあくまで一般的な目安（推測）。最終的にはあなたの自社平常値が唯一の正解。</p>
+  </section>
+
+  <!-- 用語集 -->
+  <section id="terms">
+    <h2>用語集（最低限これだけ）</h2>
+    <p class="lead">迷ったらここに戻る。覚えるのは意味だけでいい。</p>
+    <div class="term"><span class="w">CPA</span><span class="r">シーピーエー</span><div class="d">Cost Per Action。成果1件（LINE登録）あたりの費用。<strong>運用で一番大事な数字。</strong></div></div>
+    <div class="term"><span class="w">CTR</span><span class="r">シーティーアール</span><div class="d">Click Through Rate。広告を見た人のうちクリックした割合。クリエイティブの強さの指標。</div></div>
+    <div class="term"><span class="w">CVR</span><span class="r">シーブイアール</span><div class="d">Conversion Rate。クリック（or LP訪問）のうち成果に至った割合。LP/オファーの強さの指標。</div></div>
+    <div class="term"><span class="w">CPM</span><span class="r">シーピーエム</span><div class="d">Cost Per Mille。1,000回表示あたりの費用。広告の質・競合状況で変わる。</div></div>
+    <div class="term"><span class="w">CPC</span><span class="r">シーピーシー</span><div class="d">Cost Per Click。1クリックあたりの費用。</div></div>
+    <div class="term"><span class="w">インプレッション</span><span class="r">imp</span><div class="d">広告が表示された回数（同じ人に2回出れば2）。</div></div>
+    <div class="term"><span class="w">リーチ</span><div class="d">広告が届いた"人数"（同じ人に2回出ても1）。</div></div>
+    <div class="term"><span class="w">フリークエンシー</span><div class="d">1人あたり平均何回見せたか（＝imp ÷ リーチ）。高すぎると飽き＝広告疲労。</div></div>
+    <div class="term"><span class="w">ROAS</span><span class="r">ロアス</span><div class="d">Return On Ad Spend。広告費に対する売上の倍率。広告費1円が何円の売上を生んだか。</div></div>
+    <div class="term"><span class="w">ピクセル / コンバージョンAPI</span><div class="d">サイトやLINE登録の「成果が起きた」をMetaに伝える計測の仕組み。これが運用の土台。</div></div>
+    <div class="term"><span class="w">学習期間</span><div class="d">配信開始直後、Metaが最適な届け先を学ぶ期間。この間に設定をいじると学習がリセットされる。</div></div>
+    <div class="term"><span class="w">CBO / Advantage+ キャンペーン予算</span><div class="d">予算をキャンペーン全体で持ち、Metaが勝ってる広告セットへ自動配分する仕組み。初心者に強い。</div></div>
+    <div class="term"><span class="w">類似オーディエンス</span><div class="d">既存の登録者リストに"似た人"をMetaに探させる機能。スケールの主力。</div></div>
+    <div class="term"><span class="w">Advantage+ オーディエンス/配置</span><div class="d">ターゲットや配信先をAIに自動で最適化させる設定。今は「広く任せる」が主流。</div></div>
+  </section>
+
+  <!-- 処方箋 -->
+  <section id="trouble">
+    <h2>困ったとき処方箋（症状 → 原因 → 打ち手）</h2>
+    <p class="lead">運用中に必ず出会う症状を先回り。迷ったらここ。</p>
+    <table>
+      <tr><th>症状</th><th>まず疑う原因</th><th>打ち手</th></tr>
+      <tr><td>登録が来ない（CPA高すぎ）</td><td>CTRが低いなら広告、CTR高くCVR低いならLP</td><td>切り分けフローで犯人特定→そこだけ直す</td></tr>
+      <tr><td>クリックは来るが登録しない</td><td>広告とLPの言ってることがズレ／LPが弱い</td><td>広告の約束とLPの見出しを一致させる／オファー強化</td></tr>
+      <tr><td>最初は良かったのに悪化した</td><td>フリークエンシー上昇＝広告疲労</td><td>新クリエイティブを投入、古いのを差し替え</td></tr>
+      <tr><td>予算増やしたらCPA悪化</td><td>学習リセット／増やしすぎ</td><td>増額は20%ずつ。数日待って判断</td></tr>
+      <tr><td>配信が伸びない（imp少ない）</td><td>オーディエンス狭すぎ／予算少なすぎ／入札負け</td><td>ターゲットを広げる／予算を上げる</td></tr>
+      <tr><td>CPMが急に高い</td><td>広告の質低下／競合増（セール期等）／審査</td><td>クリエイティブ刷新／時期要因なら静観</td></tr>
+      <tr><td>広告が承認されない</td><td>ポリシー（誇大・美容/金融表現等）</td><td>表現を和らげる（「圧を弱める」考え方が活きる）</td></tr>
+      <tr><td>数字が信じられない</td><td>計測（ピクセル/CV）の不具合</td><td>エンジニア担当とイベント発火を確認。土台を最優先で直す</td></tr>
+    </table>
+  </section>
+
+  <!-- 毎日のルーティン -->
+  <section id="routine">
+    <h2>運用が始まったら：毎日のルーティン</h2>
+    <p class="lead">4週間後、習慣化するのはこれだけ。1日10〜15分。</p>
+    <ul>
+      <li><strong>朝（5分）</strong>：5指標を見る（CPA中心）。昨日比で異常がないか。</li>
+      <li><strong>判断（5分）</strong>：負け広告1つ止める or 勝ち広告20%増やす。<span class="pink">1日1アクションまで。</span></li>
+      <li><strong>仕込み（週2回）</strong>：新クリエイティブを1〜2本作って待機列に。</li>
+      <li><strong>週次（金・10分）</strong>：レポート記録＋来週の1手を決める。</li>
+    </ul>
+    <div class="callout tip">
+      <span class="label">最後に</span>
+      広告運用は「天才の閃き」じゃなくて「正しい習慣の積み重ね」。あなたは既にクリエイティブの天才側を持ってるから、あとはこの地味なルーティンを回すだけで、外注より強い運用者になれる。4週間、一緒にやろう。
+    </div>
+  </section>
+
+  <div class="footer">
+    Meta広告運用カリキュラム ・ 2026-06-29 作成<br>
+    進捗はこのブラウザに自動保存されます（同じ端末・同じブラウザで再開可能）
+  </div>
+
+</div>
+
+<script>
+  const KEY="merone_meta_curriculum_progress_v1";
+  const tasks=[...document.querySelectorAll(".task")];
+  // 各タスクにindex付与
+  tasks.forEach((t,i)=>{
+    const cb=t.querySelector("input");
+    cb.dataset.idx=i;
+    cb.addEventListener("change",()=>{toggle(t,cb);save();update();});
+    t.addEventListener("click",(e)=>{ if(e.target.tagName!=="INPUT"){cb.checked=!cb.checked;toggle(t,cb);save();update();}});
+  });
+  function toggle(t,cb){ t.classList.toggle("done",cb.checked); }
+  function save(){
+    const state=tasks.map(t=>t.querySelector("input").checked);
+    localStorage.setItem(KEY,JSON.stringify(state));
+  }
+  function load(){
+    try{
+      const state=JSON.parse(localStorage.getItem(KEY)||"[]");
+      tasks.forEach((t,i)=>{ const cb=t.querySelector("input"); if(state[i]){cb.checked=true;toggle(t,cb);} });
+    }catch(e){}
+  }
+  function update(){
+    const done=tasks.filter(t=>t.querySelector("input").checked).length;
+    const total=tasks.length;
+    document.getElementById("progFill").style.width=(total?Math.round(done/total*100):0)+"%";
+    document.getElementById("progText").textContent=done+" / "+total+" 完了（"+(total?Math.round(done/total*100):0)+"%）";
+  }
+  function resetAll(){
+    if(!confirm("進捗を全部リセットしますか？")) return;
+    localStorage.removeItem(KEY);
+    tasks.forEach(t=>{const cb=t.querySelector("input");cb.checked=false;toggle(t,cb);});
+    update();
+  }
+  load();update();
+
+  /* ===================== 運用シミュレーター ===================== */
+  const SIM={
+    budget:5000, aud:"standard", cre:"mid", off:"mid", target:700,
+    day:0, learning:0, freq:0, history:[],
+    prev:null // 前日の設定（学習リセット判定用）
+  };
+  // パラメータ表
+  const CPM={narrow:1800,standard:1300,broad:1000};      // 広いほど安い
+  const CTRbase={weak:0.006,mid:0.011,strong:0.019};      // クリエイティブ
+  const CVRbase={weak:0.04,mid:0.08,strong:0.13};         // LP/オファー
+  const creQ={weak:1.15,mid:1.0,strong:0.85};             // 強い広告はCPM割引
+
+  // UIバインド
+  const $=id=>document.getElementById(id);
+  $("sBudget").addEventListener("input",e=>{SIM.budget=+e.target.value;$("vBudget").textContent=(+e.target.value).toLocaleString();});
+  $("sTarget").addEventListener("input",e=>{SIM.target=+e.target.value;$("vTarget").textContent=e.target.value;});
+  function segBind(wrap,key){
+    [...$(wrap).querySelectorAll("button")].forEach(b=>b.addEventListener("click",()=>{
+      $(wrap).querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on"); SIM[key]=b.dataset.v;
+    }));
+  }
+  segBind("sAud","aud"); segBind("sCre","cre"); segBind("sOff","off");
+
+  function rnd(min,max){return min+Math.random()*(max-min);}
+
+  function runDay(){
+    SIM.day++;
+    // --- 学習リセット判定（予算±25%超 or ターゲット変更）---
+    let reset=false;
+    if(SIM.prev){
+      const bChange=Math.abs(SIM.budget-SIM.prev.budget)/SIM.prev.budget;
+      if(bChange>0.25 || SIM.aud!==SIM.prev.aud){ reset=true; }
+    }
+    if(reset){ SIM.learning=0; SIM.freq=Math.max(0,SIM.freq-1.5); }
+
+    // --- 学習進捗（毎日たまる、最大1.0）---
+    SIM.learning=Math.min(1, SIM.learning + 0.34);
+    const learnPenalty = 0.62 + 0.38*SIM.learning;  // 学習序盤は性能6割スタート
+
+    // --- 広告疲労（フリークエンシー蓄積。広いほど溜まりにくい）---
+    const fatigueAdd = SIM.aud==="broad"?0.5 : SIM.aud==="standard"?0.85 : 1.3;
+    SIM.freq += fatigueAdd;
+    const fatigue = SIM.freq>3 ? Math.max(0.55, 1 - (SIM.freq-3)*0.13) : 1;
+
+    // --- ランダムイベント（Day3以降、約30%）---
+    let ev=null, em={cpm:1,ctr:1,cvr:1,zero:false};
+    if(SIM.day>=3 && Math.random()<0.30 && !reset){
+      const pool=[
+        {t:"⚡ 競合がセール期に突入。CPMが高騰した",e:{cpm:1.5}},
+        {t:"🎯 当たりクリエイティブ！CTRが跳ねた",e:{ctr:1.5}},
+        {t:"🌸 季節需要でLP登録率が上昇",e:{cvr:1.35}},
+        {t:"🚫 広告が審査落ち。今日はほぼ配信されず",e:{zero:true}},
+        {t:"📣 投稿が少しバズって表示が伸びた",e:{cpm:0.8}},
+        {t:"😪 同じ層に当たり続け、反応が鈍った",e:{ctr:0.8,cvr:0.9}}
+      ];
+      ev=pool[Math.floor(Math.random()*pool.length)]; em={...em,...ev.e};
+    }
+
+    // --- 計算 ---
+    const cpm = CPM[SIM.aud]*creQ[SIM.cre]*rnd(0.92,1.08)*em.cpm;
+    const imp = SIM.budget/cpm*1000;
+    const ctr = CTRbase[SIM.cre]*learnPenalty*fatigue*rnd(0.9,1.1)*em.ctr;
+    const clicks = imp*ctr;
+    const cvr = CVRbase[SIM.off]*(0.85+0.15*SIM.learning)*rnd(0.9,1.1)*em.cvr;
+    const regs = em.zero ? 0 : Math.max(0, clicks*cvr);
+    const cpa = regs>0 ? SIM.budget/regs : SIM.budget;
+
+    const row={day:SIM.day,budget:SIM.budget,cpm,ctr,cvr,freq:SIM.freq,regs,cpa,reset,learning:SIM.learning,event:ev?ev.t:null};
+    SIM.history.push(row);
+    SIM.prev={budget:SIM.budget,aud:SIM.aud,cre:SIM.cre,off:SIM.off};
+    renderDay(row);
+    if(SIM.day>=14){ finishSim(); $("btnDay").disabled=true; }
+    $("nextDay").textContent=Math.min(14,SIM.day+1);
+  }
+
+  function renderDay(r){
+    let coach="",cls="ok";
+    if(r.reset){ coach="⚠ 設定を大きく変えたから<b>学習がリセット</b>された！数字がふりだしに戻ったの分かる？これがWeek2で言う「いじりすぎ厳禁」。"; cls="bad"; }
+    else if(r.learning<0.7){ coach="まだ<b>学習期間</b>中。CPAが高めでも正常、ここで焦って触らないのが正解。あと数日待って。"; cls="wait"; }
+    else if(r.cpa<=SIM.target){ coach="◎ 目標CPA達成！この調子なら<b>予算を20%だけ</b>増やしてスケールしてOK。"; cls="ok"; }
+    else if(r.ctr<0.009){ coach="CTRが低い＝<b>犯人はクリエイティブ</b>。画像か1行目コピーを強くして。あなたの出番。"; cls="bad"; }
+    else if(r.cvr<0.06){ coach="クリックは来てるのに登録が少ない＝<b>犯人はLP・オファー</b>。特典かLPを強くして。"; cls="bad"; }
+    else if(r.freq>3.5){ coach="フリークエンシーが高い＝<b>飽きられてる（広告疲労）</b>。新クリエイティブを入れるサイン。"; cls="bad"; }
+    else { coach="目標まであと少し。クリエイティブかオファーを1段上げてみよう。<b>1日1アクション</b>でね。"; cls="wait"; }
+
+    const html=`
+      <div class="daycard">
+        <div class="dayttl">DAY ${r.day} / 14 の結果 ${r.reset?'・<span style="color:#ffb4ab">学習リセット発生</span>':''}</div>
+        ${r.event?`<div style="background:rgba(255,255,255,.16);border-radius:9px;padding:8px 11px;margin-top:8px;font-size:13px;font-weight:700">${r.event}</div>`:''}
+        <div class="stat-row">
+          <div class="stat"><div class="k">登録数</div><div class="v">${r.regs.toFixed(1)}</div></div>
+          <div class="stat"><div class="k">CPA(登録単価)</div><div class="v" style="color:${r.cpa<=SIM.target?'#9fe6c4':'#ffb4ab'}">¥${Math.round(r.cpa).toLocaleString()}</div></div>
+          <div class="stat"><div class="k">CTR</div><div class="v">${(r.ctr*100).toFixed(2)}%</div></div>
+          <div class="stat"><div class="k">CVR</div><div class="v">${(r.cvr*100).toFixed(1)}%</div></div>
+          <div class="stat"><div class="k">CPM</div><div class="v">¥${Math.round(r.cpm).toLocaleString()}</div></div>
+          <div class="stat"><div class="k">頻度</div><div class="v">${r.freq.toFixed(1)}</div></div>
+          <div class="stat"><div class="k">消化</div><div class="v">¥${r.budget.toLocaleString()}</div></div>
+          <div class="stat"><div class="k">目標CPA</div><div class="v">¥${SIM.target.toLocaleString()}</div></div>
+        </div>
+        <div class="coach ${cls}" style="margin-top:12px">${coach}</div>
+      </div>`;
+    $("dayOut").insertAdjacentHTML("afterbegin",html);
+  }
+
+  function finishSim(){
+    const totReg=SIM.history.reduce((s,r)=>s+r.regs,0);
+    const totSpend=SIM.history.reduce((s,r)=>s+r.budget,0);
+    const avgCpa= totReg>0 ? totSpend/totReg : totSpend;
+    $("totReg").textContent=totReg.toFixed(0);
+    $("totCpa").textContent="¥"+Math.round(avgCpa).toLocaleString();
+    $("totSpend").textContent="¥"+totSpend.toLocaleString();
+    const resets=SIM.history.filter(r=>r.reset).length;
+    let grade,fc,fcls;
+    if(avgCpa<=SIM.target && resets===0){grade="S";fc="◎ 完璧。目標CPAを守りきった上に学習リセットゼロ。"+'<b>「広く投げてクリエイティブで勝ち、触らず待つ」</b>が体に入ってる。本番いける。';fcls="ok";}
+    else if(avgCpa<=SIM.target*1.2){grade="A";fc="良い。目標前後で着地。あとは学習期間に触らない我慢を磨けば満点。";fcls="ok";}
+    else if(resets>=2){grade="C";fc="⚠ 学習リセットが"+resets+"回。いじりすぎが原因でCPAが伸びなかった。<b>配信3〜4日は触らない／増額は20%ずつ</b>をもう一回意識してリトライ。";fcls="bad";}
+    else {grade="B";fc="惜しい。CPAが目標超え。クリエイティブ(CTR)かオファー(CVR)のどちらが弱かったかログで切り分けて、その1点だけ強くしてリトライ。";fcls="wait";}
+    $("totGrade").textContent=grade;
+    $("finalCoach").innerHTML=fc; $("finalCoach").className="coach "+fcls;
+
+    // ログ表
+    let t='<tr><th>日</th><th>予算</th><th>CPM</th><th>CTR</th><th>CVR</th><th>頻度</th><th>登録</th><th>CPA</th></tr>';
+    SIM.history.forEach(r=>{
+      t+=`<tr><td>${r.day}${r.reset?'⚠':''}</td><td>¥${r.budget.toLocaleString()}</td><td>¥${Math.round(r.cpm)}</td><td>${(r.ctr*100).toFixed(2)}%</td><td>${(r.cvr*100).toFixed(1)}%</td><td>${r.freq.toFixed(1)}</td><td>${r.regs.toFixed(1)}</td><td class="${r.cpa<=SIM.target?'win':'lose'}">¥${Math.round(r.cpa)}</td></tr>`;
+    });
+    $("simLog").innerHTML=t;
+    $("simSummary").style.display="block";
+  }
+
+  $("btnDay").addEventListener("click",runDay);
+  $("btnReset").addEventListener("click",()=>{
+    SIM.day=0;SIM.learning=0;SIM.freq=0;SIM.history=[];SIM.prev=null;
+    $("dayOut").innerHTML="";$("simSummary").style.display="none";
+    $("btnDay").disabled=false;$("nextDay").textContent=1;
+  });
+
+  /* ===================== クイズ ===================== */
+  const QUIZ=[
+    {q:"広告アカウントの3階層、真ん中（誰に・いくらで・どこに配信を決める）は？",
+     o:["キャンペーン","広告セット","広告","ピクセル"],a:1,
+     e:"キャンペーン（目的）→ 広告セット（誰に・予算・配信先）→ 広告（見せるもの）。真ん中が広告セット。"},
+    {q:"CPAとは何の数字？",
+     o:["1クリックの費用","成果1件(LINE登録)あたりの費用","1000回表示の費用","売上の倍率"],a:1,
+     e:"CPA=Cost Per Action。登録1件にいくらかかったか。運用で一番大事な主役の数字。"},
+    {q:"CTR（クリック率）が低いとき、まず疑う犯人は？",
+     o:["LP・オファー","計測の不具合","クリエイティブ(画像・1行目)","予算"],a:2,
+     e:"そもそも押されてない＝広告が弱い。画像・動画・1行目コピーを変える。あなたの得意領域。"},
+    {q:"CTRは高いのにCVR（登録率）が低い。犯人は？",
+     o:["クリエイティブ","LP・オファー","ターゲットが広すぎ","CPMが高い"],a:1,
+     e:"押してるのに登録しない＝広告とLPのズレ、LPやオファーが弱い。広告じゃなくLPを直す。"},
+    {q:"配信を開始した直後にやってはいけないことは？",
+     o:["数字を見る","設定を大きくいじる","クリエイティブを仕込む","スマホでプレビュー"],a:1,
+     e:"開始直後はMetaが学習中。いじると学習リセットでふりだしに戻る。3〜4日は触らない。"},
+    {q:"勝ってる広告の予算を増やすとき、正しい増やし方は？",
+     o:["一気に倍にする","20%ずつ増やす","10倍にして一気に伸ばす","増やさない"],a:1,
+     e:"一気に増やすと学習リセットでCPA悪化。増額は20%ずつが鉄則。"},
+    {q:"フリークエンシーが4を超えた。これは何のサイン？",
+     o:["好調だから放置","広告疲労＝新クリエイティブ投入","予算を下げる","ターゲットを絞る"],a:1,
+     e:"同じ人に出しすぎ＝飽きられてる(広告疲労)。新しいクリエイティブを入れる合図。"},
+    {q:"今のMetaのターゲティング、主流の考え方は？",
+     o:["できるだけ細かく絞る","広めに投げてAIに探させる","男性に絞る","興味関心を10個指定"],a:1,
+     e:"2024年以降、絞りすぎより広く投げてAIに最適化させる方が強い。神経を使う場所はクリエイティブ。"},
+    {q:"運用の「土台」、これが壊れてると数字が嘘をつくものは？",
+     o:["バナーの色","ピクセル/コンバージョン計測","予算の額","広告の本数"],a:1,
+     e:"「LINE登録された」をMetaに伝える計測が土台。これが弱いと最適化も判断も全部崩れる。"},
+    {q:"1日のうち、設定をいじる回数の鉄則は？",
+     o:["気づくたび何回でも","1日1アクションまで","1時間に1回","触らない方がいい"],a:1,
+     e:"いじりすぎると何が効いたか分からず学習も安定しない。原則1日1アクション。"}
+  ];
+  let answered=0, correct=0;
+  const qbox=$("quizBox");
+  QUIZ.forEach((item,qi)=>{
+    const div=document.createElement("div"); div.className="q";
+    let opts="";
+    item.o.forEach((o,oi)=>{ opts+=`<button class="opt" data-q="${qi}" data-o="${oi}">${o}</button>`; });
+    div.innerHTML=`<span class="qnum">Q${qi+1}</span><div class="qtext">${item.q}</div>${opts}<div class="expl" id="expl${qi}"></div>`;
+    qbox.appendChild(div);
+  });
+  qbox.addEventListener("click",e=>{
+    const b=e.target.closest(".opt"); if(!b||b.disabled) return;
+    const qi=+b.dataset.q, oi=+b.dataset.o, item=QUIZ[qi];
+    const sibs=[...b.parentNode.querySelectorAll(".opt")];
+    sibs.forEach(x=>x.disabled=true);
+    const ok=oi===item.a;
+    if(ok){b.classList.add("correct");correct++;}
+    else{ b.classList.add("wrong"); sibs[item.a].classList.add("correct"); }
+    const ex=$("expl"+qi); ex.innerHTML=(ok?"◎ 正解！ ":"× 正解は「"+item.o[item.a]+"」 ")+item.e; ex.classList.add("show");
+    answered++;
+    $("quizScore").textContent=`${answered} / 10 解答 ・ 正解 ${correct}`+(answered===10?(correct>=9?"  → 満点級！本番いける":correct>=7?"  → 合格ライン":"  → 解説を読んで復習しよう"):"");
+  });
+
+  /* ===================== 広告用語 暗記モード ===================== */
+  const TERMS=[
+    {a:"CPA",r:"シーピーエー",f:"Cost Per Action",m:"成果1件あたりの費用",field:"登録1件いくらかかったか。運用で一番大事な数字。"},
+    {a:"CTR",r:"シーティーアール",f:"Click Through Rate",m:"クリック率",field:"見た人のうち何%が押したか。低い＝クリエイティブが弱い。"},
+    {a:"CVR",r:"シーブイアール",f:"Conversion Rate",m:"成果率（登録率）",field:"来た人のうち何%が登録したか。低い＝LP・オファーが弱い。"},
+    {a:"CPM",r:"シーピーエム",f:"Cost Per Mille",m:"1,000回表示の費用",field:"表示単価。広告の質や競合で変わる。"},
+    {a:"CPC",r:"シーピーシー",f:"Cost Per Click",m:"1クリックの費用",field:"クリック単価。"},
+    {a:"CPL",r:"シーピーエル",f:"Cost Per Lead",m:"見込み客1件の費用",field:"リード(登録)1件の獲得費用。送客モデルでは実質CPAと近い。"},
+    {a:"CPF",r:"シーピーエフ",f:"Cost Per Follow",m:"1フォロー獲得の費用",field:"SNSでフォロワー1人増やすのにいくらか。"},
+    {a:"CV",r:"シーブイ",f:"Conversion",m:"成果（登録・購入など）",field:"ゴール達成1回。「CV＝LINE登録」と置くことが多い。"},
+    {a:"CTA",r:"シーティーエー",f:"Call To Action",m:"行動喚起",field:"「今すぐ登録」等の押させる導線・ボタン。"},
+    {a:"LP",r:"エルピー",f:"Landing Page",m:"着地ページ",field:"広告クリック後に最初に見せるページ。"},
+    {a:"LTV",r:"エルティーブイ",f:"Life Time Value",m:"顧客生涯価値",field:"1人の顧客が生涯でいくら払うか。目標CPAを決める元。"},
+    {a:"CAC",r:"シーエーシー",f:"Customer Acquisition Cost",m:"顧客獲得単価",field:"成約1件にかかった総費用。LTV>CACなら黒字。"},
+    {a:"ROAS",r:"ロアス",f:"Return On Ad Spend",m:"広告費に対する売上倍率",field:"広告費1円が何円の売上を生んだか。例:500%=5倍。"},
+    {a:"ROI",r:"アールオーアイ",f:"Return On Investment",m:"投資利益率",field:"かけたお金に対してどれだけ利益が出たか。"},
+    {a:"KPI",r:"ケーピーアイ",f:"Key Performance Indicator",m:"重要評価指標（途中の目標）",field:"ゴールに向かう途中の数値目標。例:登録数・CPA。"},
+    {a:"KGI",r:"ケージーアイ",f:"Key Goal Indicator",m:"最終ゴール指標",field:"最終的に達成したい数字。例:成約数・売上。"},
+    {a:"CPV",r:"シーピーブイ",f:"Cost Per View",m:"1視聴の費用",field:"動画広告で1再生いくらか。"},
+    {a:"AOV",r:"エーオーブイ",f:"Average Order Value",m:"平均注文単価",field:"1回の購入で平均いくら使うか。"},
+    {a:"imp",r:"インプ",f:"Impression",m:"表示回数",field:"広告が出た回数（同じ人に2回でも2）。"},
+    {a:"freq",r:"フリークエンシー",f:"Frequency",m:"平均表示回数",field:"1人に平均何回見せたか。3〜4超で広告疲労。"},
+    {a:"CPI",r:"シーピーアイ",f:"Cost Per Install",m:"1インストールの費用",field:"アプリDL1件いくらか。"},
+    {a:"CPE",r:"シーピーイー",f:"Cost Per Engagement",m:"1エンゲージの費用",field:"いいね・保存など反応1回の費用。"},
+    {a:"CPV",r:"シーピーブイ",f:"Cost Per View",m:"1視聴の費用",field:"動画1再生いくらか（重複あり）。"},
+    {a:"eCPM",r:"イーシーピーエム",f:"effective CPM",m:"実質1,000表示単価",field:"成果から逆算した実効CPM。配信効率の指標。"},
+    {a:"UU",r:"ユーユー",f:"Unique User",m:"ユニークユーザー数",field:"重複を除いた実人数。"},
+    {a:"PV",r:"ピーブイ",f:"Page View",m:"ページ表示回数",field:"ページが見られた回数（重複あり）。"},
+    {a:"DAU",r:"ダウ",f:"Daily Active Users",m:"1日のアクティブ数",field:"その日使った人数。"},
+    {a:"MAU",r:"マウ",f:"Monthly Active Users",m:"月間アクティブ数",field:"その月に使った人数。"},
+    {a:"CPS",r:"シーピーエス",f:"Cost Per Sale",m:"1販売あたりの費用",field:"成約1件の獲得費用。実質CACに近い。"},
+    {a:"F2",r:"エフツー",f:"2nd purchase rate",m:"リピート（2回目）率",field:"初回客が2回目を買う割合。LTVの土台。"},
+    {a:"UGC",r:"ユージーシー",f:"User Generated Content",m:"ユーザー投稿コンテンツ",field:"お客さんの口コミ・投稿。広告に効く。"},
+    {a:"OGP",r:"オージーピー",f:"Open Graph Protocol",m:"SNSシェア時の表示設定",field:"LINEやSNSでシェアした時に出る画像・タイトル。"},
+    {a:"SEO",r:"エスイーオー",f:"Search Engine Optimization",m:"検索エンジン最適化",field:"検索で上位に出すための施策。"},
+    {a:"EFO",r:"イーエフオー",f:"Entry Form Optimization",m:"入力フォーム最適化",field:"登録フォームの離脱を減らす改善。CVR直結。"},
+    {a:"CRM",r:"シーアールエム",f:"Customer Relationship Mgmt",m:"顧客関係管理",field:"顧客情報を管理し関係を育てる仕組み。プロLINEもこれ。"}
+  ];
+
+  // タブ切替
+  function tab(on,off,paneOn,paneOff){
+    $(on).classList.add("on");$(off).classList.remove("on");
+    $(paneOn).classList.add("on");$(paneOff).classList.remove("on");
+  }
+  $("tabFlash").addEventListener("click",()=>tab("tabFlash","tabTrain","paneFlash","paneTrain"));
+  $("tabTrain").addEventListener("click",()=>{tab("tabTrain","tabFlash","paneTrain","paneFlash");startTrain();});
+
+  /* --- フラッシュカード --- */
+  let deck=[], fcIdx=0;
+  function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+  function fcInit(){ deck=shuffle(TERMS.map((_,i)=>i)); fcIdx=0; $("fcDone").style.display="none"; $("flashcard").style.display="block"; showCard(); }
+  function showCard(){
+    if(deck.length===0){ $("flashcard").style.display="none"; $("fcDone").style.display="block"; $("fcProg").textContent=""; return; }
+    if(fcIdx>=deck.length) fcIdx=0;
+    const t=TERMS[deck[fcIdx]];
+    $("flashcard").classList.remove("flipped");
+    $("fcAbbr").textContent=t.a; $("fcRead").textContent=t.r;
+    $("fcFull").textContent=t.f; $("fcMean").textContent=t.m; $("fcField").textContent=t.field;
+    $("fcProg").textContent=`残り ${deck.length} 枚`;
+  }
+  $("flashcard").addEventListener("click",()=>$("flashcard").classList.toggle("flipped"));
+  $("fcGood").addEventListener("click",()=>{ deck.splice(fcIdx,1); showCard(); });
+  $("fcAgain").addEventListener("click",()=>{ const c=deck.splice(fcIdx,1)[0]; deck.push(c); showCard(); });
+  $("fcShuffle").addEventListener("click",fcInit);
+  fcInit();
+
+  /* --- 略語特訓クイズ --- */
+  let tqDir="A", tqStreak=0, tqBest=0, tqNo=0, tqAnswered=false;
+  $("dirA").addEventListener("click",()=>{tqDir="A";$("dirA").classList.add("on");$("dirB").classList.remove("on");startTrain();});
+  $("dirB").addEventListener("click",()=>{tqDir="B";$("dirB").classList.add("on");$("dirA").classList.remove("on");startTrain();});
+  function startTrain(){ tqNo=0; tqStreak=0; $("tqStreak").textContent=0; nextTrain(); }
+  function nextTrain(){
+    tqNo++; tqAnswered=false; $("tqNo").textContent=tqNo; $("tqNext").style.display="none";
+    const correctIdx=Math.floor(Math.random()*TERMS.length);
+    const t=TERMS[correctIdx];
+    // ダミー3つ
+    const pool=shuffle(TERMS.map((_,i)=>i).filter(i=>i!==correctIdx)).slice(0,3);
+    const opts=shuffle([correctIdx,...pool]);
+    if(tqDir==="A"){
+      $("tqStem").textContent="この略語の意味は？";
+      $("tqQ").textContent=t.a; $("tqQ").classList.remove("small");
+    }else{
+      $("tqStem").textContent="この意味の略語は？";
+      $("tqQ").textContent=t.m; $("tqQ").classList.add("small");
+    }
+    const box=$("tqOpts"); box.innerHTML="";
+    opts.forEach(i=>{
+      const b=document.createElement("button"); b.className="tq-opt";
+      b.textContent = tqDir==="A" ? TERMS[i].m : TERMS[i].a;
+      b.addEventListener("click",()=>answerTrain(b,i===correctIdx,t));
+      box.appendChild(b);
+    });
+  }
+  function answerTrain(btn,ok,t){
+    if(tqAnswered) return; tqAnswered=true;
+    [...$("tqOpts").children].forEach(b=>b.disabled=true);
+    if(ok){ btn.classList.add("correct"); tqStreak++; tqBest=Math.max(tqBest,tqStreak); }
+    else{
+      btn.classList.add("wrong"); tqStreak=0;
+      // 正解をハイライト
+      [...$("tqOpts").children].forEach(b=>{ if(b.textContent===(tqDir==="A"?t.m:t.a)) b.classList.add("correct"); });
+    }
+    $("tqStreak").textContent=tqStreak; $("tqBest").textContent=tqBest;
+    $("tqNext").style.display="inline-block";
+  }
+  $("tqNext").addEventListener("click",nextTrain);
+  startTrain();
+
+  /* ===================== 広告ドクター ===================== */
+  const CASES=[
+    {sit:"配信は十分回っていて表示も多い。でも登録がなかなか来ず、CPAが目標の2倍。",
+     m:[["CPA","¥1,400",1],["CTR","0.5%",1],["CVR","8%",0],["目標CPA","¥700",0]],
+     dx:["クリエイティブ（画像・1行目）が弱い","LP・オファーが弱い","広告疲労","計測の不具合"],dxA:0,
+     rx:["画像か1行目コピーを強いものに差し替える","予算を3倍にする","配信を止めて様子を見る","ターゲットをもっと絞る"],rxA:0,
+     exp:"CTRが低い＝そもそも押されてない＝犯人はクリエイティブ。LPまで来てないのでLPは無実。画像・1行目を強くする（あなたの得意領域）。"},
+    {sit:"クリックはたくさん来ているのに、登録がほとんど発生しない。CPAが高い。",
+     m:[["CPA","¥1,300",1],["CTR","2.1%",0],["CVR","3%",1],["目標CPA","¥700",0]],
+     dx:["クリエイティブが弱い","LP・オファーが弱い","学習期間中","ターゲットが狭い"],dxA:1,
+     rx:["LPの見出しと広告の約束を一致させ、特典を強くする","画像を変える","予算を下げる","広告本数を減らす"],rxA:0,
+     exp:"押してるのに登録しない＝犯人はLP/オファー。広告とLPの言ってることがズレているか、特典が弱い。広告じゃなくLP側を直す。"},
+    {sit:"今日は配信2日目。データはまだ少なく、CPAが高めに出ている。",
+     m:[["配信","2日目",0],["CPA","¥1,500",1],["登録","6件",0],["目標CPA","¥700",0]],
+     dx:["クリエイティブが弱い","まだ学習期間中","LPが弱い","完全に失敗"],dxA:1,
+     rx:["触らずあと数日待つ","すぐ予算を倍にする","ターゲットを変える","クリエイティブを全部入れ替える"],rxA:0,
+     exp:"配信直後はMetaが学習中。3〜4日 or CV50件までは正常でも高く出る。ここで触ると学習リセット。「待つのも運用」。"},
+    {sit:"最初の数日は好調でCPAも良かったのに、ここ2日でCPAが悪化してきた。",
+     m:[["CPA","¥1,100",1],["フリークエンシー","4.6",1],["CTR","0.6%(低下)",1],["目標CPA","¥700",0]],
+     dx:["LPが急に弱くなった","広告疲労（飽きられた）","計測の不具合","予算不足"],dxA:1,
+     rx:["新しいクリエイティブを投入して差し替える","同じ広告のまま予算を増やす","配信を停止する","目標CPAを上げる"],rxA:0,
+     exp:"フリークエンシー4超＋CTR低下＝広告疲労。同じ人に出しすぎて飽きられた。新クリエイティブ投入のサイン。"},
+    {sit:"クリックは大量に発生しているのに、管理画面の登録数がずっと0のまま。",
+     m:[["クリック","420",0],["登録(計測)","0",1],["CTR","1.5%",0],["CPA","計測不能",1]],
+     dx:["クリエイティブが弱い","LPが弱い","計測（ピクセル/CV）の不具合","学習期間中"],dxA:2,
+     rx:["エンジニア担当とイベント発火を確認して計測を直す","クリエイティブを変える","予算を増やす","ターゲットを広げる"],rxA:0,
+     exp:"クリックはあるのにCVだけ0＝数字が嘘をついてる＝計測の不具合を最優先で疑う。土台が壊れてると全判断が無意味。"},
+    {sit:"CPAは目標を下回って安定。CTR・CVRも良好。学習も完了している。",
+     m:[["CPA","¥520",0],["CTR","1.8%",0],["CVR","12%",0],["目標CPA","¥700",0]],
+     dx:["好調（問題なし）","広告疲労","LPが弱い","計測の不具合"],dxA:0,
+     rx:["予算を20%だけ増やしてスケールする","予算を一気に5倍にする","念のため配信停止","ターゲットを絞る"],rxA:0,
+     exp:"勝ってる広告。スケールのサイン。ただし増額は20%ずつ（一気に増やすと学習リセットでCPA悪化）。"},
+    {sit:"昨日CPAが良かったので、嬉しくなって日予算を一気に3倍にした。今日CPAが急悪化。",
+     m:[["昨日CPA","¥600",0],["今日CPA","¥1,600",1],["予算変更","3倍",1],["目標CPA","¥700",0]],
+     dx:["クリエイティブが急に弱った","予算を増やしすぎて学習リセット","LPが弱い","季節要因"],dxA:1,
+     rx:["予算を戻し、以降は20%ずつ増やす","さらに予算を増やす","クリエイティブを変える","配信を止める"],rxA:0,
+     exp:"予算の急変は学習リセットの典型。増やすなら20%ずつ。良かれと思った操作がCPAを壊す、運用あるある。"},
+    {sit:"表示回数(インプ)が少なく、そもそも広告がほとんど配信されていない。",
+     m:[["インプ","少ない",1],["ターゲット","かなり絞り込み",1],["日予算","¥2,000",0],["登録","2件",0]],
+     dx:["クリエイティブが弱い","ターゲットが狭すぎ／予算が小さすぎ","LPが弱い","広告疲労"],dxA:1,
+     rx:["ターゲットを広げる（or 予算を上げる）","ターゲットをさらに絞る","配信を止める","目標CPAを下げる"],rxA:0,
+     exp:"配信が伸びない＝母数が足りない。狭すぎるターゲットや小さすぎる予算が原因。今のMetaは広めが正解。"},
+    {sit:"CTRもCVRも悪くないのに、CPMが平常の2倍に跳ね上がってCPAが上がった。",
+     m:[["CPM","¥2,600(平常¥1,300)",1],["CTR","1.2%",0],["CVR","9%",0],["CPA","¥950",1]],
+     dx:["LPが弱い","広告の質低下 or 競合増（CPM高騰）","計測の不具合","学習期間中"],dxA:1,
+     rx:["クリエイティブを刷新する（季節要因なら一時静観も可）","予算を一気に増やす","ターゲットを絞る","何もしない"],rxA:0,
+     exp:"CTR/CVRが普通なのにCPAが高い＝CPMが犯人。広告の質低下か競合増（セール期等）。刷新 or 時期要因なら静観。"},
+    {sit:"作った広告が「承認されませんでした」と表示され、配信が始まらない。",
+     m:[["ステータス","却下",1],["理由","ポリシー違反",1],["配信","0",1]],
+     dx:["予算が少ない","表現がポリシー違反（誇大・煽り等）","計測の不具合","学習期間中"],dxA:1,
+     rx:["表現を和らげて再申請する","予算を増やす","別アカウントで出す","放置する"],rxA:0,
+     exp:"審査落ちは表現が原因のことが多い（誇大・before/after・断定）。和らげて再申請。「圧を弱める」考え方がそのまま効く。"},
+    {sit:"CTR・CVRともに高く、CPAも目標の半分。すでに十分スケールもできている。",
+     m:[["CPA","¥360",0],["CTR","2.4%",0],["CVR","14%",0],["登録","好調",0]],
+     dx:["好調すぎ＝もっと広げどき","広告疲労","計測ミス","LPが弱い"],dxA:0,
+     rx:["勝ちクリエイティブを類似オーディエンス等に横展開","予算をゼロにする","ターゲットを絞る","クリエイティブを止める"],rxA:0,
+     exp:"勝ちパターンが完成。縦（予算20%）だけでなく横（類似オーディエンスへ複製）にも広げて獲得を増やす。"},
+    {sit:"毎日CPAが気になって、予算・ターゲット・クリエイティブを日に何度もいじっている。CPAが乱高下。",
+     m:[["1日の操作","何度も",1],["CPA","乱高下",1],["学習","安定しない",1]],
+     dx:["クリエイティブが弱い","いじりすぎで学習が安定しない","LPが弱い","計測の不具合"],dxA:1,
+     rx:["1日1アクションに抑え、学習を安定させる","もっと頻繁にいじる","予算を倍にする","配信を止める"],rxA:0,
+     exp:"頻繁な変更は毎回学習をリセットさせ、何が効いたかも分からなくなる。鉄則は1日1アクション。"},
+    {sit:"CPM（表示単価）は安いのに、CVRがほぼ0で登録が来ない。クリックは普通。",
+     m:[["CPM","安い",0],["CVR","0.5%",1],["CTR","1.0%",0],["登録","ほぼ0",1]],
+     dx:["ターゲットと特典がミスマッチ（来てる人が違う）","クリエイティブが弱い","学習期間中","計測の不具合"],dxA:0,
+     rx:["ターゲット or オファーを見直し、来てほしい層に寄せる","予算を増やす","配信先を増やす","そのまま継続"],rxA:0,
+     exp:"安く配信できてクリックもあるのに登録ゼロ＝集まってる人がそもそもズレてる。安さに釣られた無関係層の可能性。ターゲットと特典の整合を直す。"},
+    {sit:"週末になると毎回CPAが悪化する。平日は目標内。",
+     m:[["平日CPA","¥650",0],["週末CPA","¥1,200",1],["傾向","曜日で変動",1]],
+     dx:["クリエイティブ疲労","曜日・時間帯の影響","計測の不具合","学習リセット"],dxA:1,
+     rx:["配信スケジュールを平日中心に寄せる（曜日別に予算調整）","週末に予算を倍にする","広告を止める","気にしない"],rxA:0,
+     exp:"曜日で安定して差が出る＝時間帯/曜日要因。成果の良い時間に予算を寄せる（スケジュール配信）のが定石。"},
+    {sit:"勝ってる広告セットの隣に、新しい広告セットを同じターゲットで作って配信したら、両方のCPAが悪化した。",
+     m:[["既存CPA","悪化",1],["新規CPA","悪化",1],["ターゲット","ほぼ同じ",1]],
+     dx:["広告疲労","オーディエンス重複で自社競合（カニバリ）","LPが弱い","計測ミス"],dxA:1,
+     rx:["重複をやめ1つにまとめる or ターゲットを分ける","さらに広告セットを増やす","予算を下げる","放置"],rxA:0,
+     exp:"同じ人を2つの広告セットで取り合うと、自分で入札を吊り上げてCPMが上がる（カニバリ）。重複は統合かターゲット分離。"},
+    {sit:"動画広告。再生はたくさんされているのに、リンクのクリックがほとんど無い。",
+     m:[["視聴","多い",0],["CTR","0.3%",1],["CPA","高い",1]],
+     dx:["LPが弱い","動画にCTA（次の行動）が無い・弱い","計測の不具合","ターゲットが狭い"],dxA:1,
+     rx:["動画内と説明文に明確なCTAを入れ、最初の3秒で要点を見せる","動画を長くする","予算を増やす","配信を止める"],rxA:0,
+     exp:"見られてるのに押されない＝動画はフックになってるが行動導線が弱い。冒頭3秒＋明確なCTAで次の行動を示す。"},
+    {sit:"登録（LINE）は順調に増えているのに、面談予約までなかなか進まない。",
+     m:[["登録","好調",0],["CPA","目標以下",0],["面談予約率","低下",1]],
+     dx:["広告が悪い","広告より後ろ（ナーチャリング/予約導線）の問題","CPMが高い","クリエイティブ疲労"],dxA:1,
+     rx:["広告はそのまま、LINEのナーチャリング・予約導線を改善する","広告を止める","予算を下げる","別の広告を作る"],rxA:0,
+     exp:"広告のKPI（登録・CPA）は達成済み。問題はファネル後半＝運用じゃなくナーチャリング側。広告と決めつけないのが大事。"},
+    {sit:"急にインプレッション（表示）が激減し、予算が消化されなくなった。",
+     m:[["インプ","激減",1],["予算消化","半分以下",1],["入札","低め",1]],
+     dx:["クリエイティブが強すぎ","入札/予算が低い or オーディエンス枯渇","LPが弱い","計測ミス"],dxA:1,
+     rx:["予算を上げる or ターゲットを広げて配信枠を確保","予算を下げる","広告を止める","そのまま待つ"],rxA:0,
+     exp:"配信が出ない＝オークションで負けてるか母数が尽きた。予算・ターゲットを広げて配信枠を取り戻す。"},
+    {sit:"CPAは目標を下回って良好。ただし1日の登録が2件しかなく、件数が物足りない。",
+     m:[["CPA","¥480",0],["1日登録","2件",1],["予算","小さい",1]],
+     dx:["好調なので予算が小さすぎる","広告疲労","LPが弱い","計測ミス"],dxA:0,
+     rx:["勝ってるので予算を20%ずつ増やして件数を伸ばす","CPAが良いので放置","ターゲットを絞る","広告を止める"],rxA:0,
+     exp:"CPAが良くて件数が少ない＝伸ばしどき。勝ち広告は20%ずつスケールして獲得数を増やす。小さいまま放置はもったいない。"},
+    {sit:"配信先の内訳を見ると、ほとんどがStories/Reelsで、成果（登録）が薄い。",
+     m:[["配置","Stories/Reels中心",1],["CVR","低い",1],["クリエイティブ","横長画像",1]],
+     dx:["LPが弱い","縦型面に横長クリエイティブが合っていない","学習期間中","計測ミス"],dxA:1,
+     rx:["縦型（9:16）のクリエイティブを用意して面に合わせる","配信を止める","予算を増やす","ターゲットを絞る"],rxA:0,
+     exp:"Stories/Reelsは縦型の面。横長画像だと小さく表示され刺さらない。配置に合わせた縦型クリエイティブを用意する。"}
+  ];
+  let caseOrder=shuffle(CASES.map((_,i)=>i)), caseI=0, caseScore=0, caseDone=0, caseDxOk=false;
+  function loadCase(){
+    if(caseI>=caseOrder.length){ caseOrder=shuffle(CASES.map((_,i)=>i)); caseI=0; }
+    const c=CASES[caseOrder[caseI]];
+    $("caseNo").textContent=caseDone+1;
+    $("caseSit").textContent=c.sit;
+    $("caseMetrics").innerHTML=c.m.map(x=>`<span class="mpill ${x[2]?'bad':''}">${x[0]} <b>${x[1]}</b></span>`).join("");
+    $("stepRx").style.display="none"; $("caseExpl").classList.remove("show"); $("caseNext").style.display="none"; caseDxOk=false;
+    buildOpts("dxOpts",c.dx,c.dxA,(ok)=>{ caseDxOk=ok; $("stepRx").style.display="block"; $("stepRx").scrollIntoView({behavior:"smooth",block:"nearest"}); });
+    $("stepDx").style.display="block";
+  }
+  function buildOpts(boxId,opts,ansIdx,after){
+    const box=$(boxId); box.innerHTML="";
+    const order=shuffle(opts.map((_,i)=>i));
+    let done=false;
+    order.forEach(i=>{
+      const b=document.createElement("button"); b.className="tq-opt"; b.textContent=opts[i];
+      b.addEventListener("click",()=>{
+        if(done)return; done=true;
+        [...box.children].forEach(x=>x.disabled=true);
+        const ok=i===ansIdx;
+        if(ok)b.classList.add("correct");
+        else{ b.classList.add("wrong"); [...box.children].forEach(x=>{if(x.textContent===opts[ansIdx])x.classList.add("correct");}); }
+        after(ok);
+      });
+      box.appendChild(b);
+    });
+  }
+  // 処方ステップは診断後に動的生成
+  const _origLoadCase=loadCase;
+  function loadCase2(){
+    if(caseI>=caseOrder.length){ caseOrder=shuffle(CASES.map((_,i)=>i)); caseI=0; }
+    const c=CASES[caseOrder[caseI]];
+    $("caseNo").textContent=caseDone+1;
+    $("caseSit").textContent=c.sit;
+    $("caseMetrics").innerHTML=c.m.map(x=>`<span class="mpill ${x[2]?'bad':''}">${x[0]} <b>${x[1]}</b></span>`).join("");
+    $("stepRx").style.display="none"; $("caseExpl").classList.remove("show"); $("caseNext").style.display="none";
+    let dxResult=false;
+    buildOpts("dxOpts",c.dx,c.dxA,(ok1)=>{
+      dxResult=ok1; $("stepRx").style.display="block";
+      buildOpts("rxOpts",c.rx,c.rxA,(ok2)=>{
+        const both=dxResult&&ok2;
+        caseDone++; if(both)caseScore++;
+        $("caseScore").textContent=caseScore; $("caseDone").textContent=caseDone;
+        $("caseExpl").innerHTML=(both?"◎ 診断も処方も正解！ ":"解説：")+c.exp; $("caseExpl").classList.add("show");
+        $("caseNext").style.display="inline-block";
+      });
+      $("stepRx").scrollIntoView({behavior:"smooth",block:"nearest"});
+    });
+  }
+  $("caseNext").addEventListener("click",()=>{ caseI++; loadCase2(); });
+  loadCase2();
+
+  /* ===================== 数字特訓ドリル ===================== */
+  const yen=n=>"¥"+Math.round(n).toLocaleString();
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  const DRILLS=[
+    ()=>{const regs=pick([5,10,20,25,40,50]),cpa=pick([300,400,500,600,700,800]),b=regs*cpa;
+      return{q:`広告費 ${yen(b)} を使って ${regs}件 登録された。<br><b>CPA（登録単価）は？</b>`,ans:cpa,fmt:yen,
+      exp:`CPA＝広告費÷登録数 ＝ ${yen(b)} ÷ ${regs} ＝ ${yen(cpa)}`};},
+    ()=>{const visits=pick([200,400,500,1000]),rate=pick([5,8,10,20]),regs=visits*rate/100;
+      return{q:`LPに ${visits}人 来て、${regs}人 が登録した。<br><b>CVR（登録率）は？</b>`,ans:rate,fmt:n=>n+"%",
+      exp:`CVR＝登録÷訪問 ＝ ${regs}÷${visits} ＝ ${rate}%`};},
+    ()=>{const imp=pick([1000,2000,5000,10000]),rate=pick([0.5,1,1.5,2]),clk=imp*rate/100;
+      return{q:`広告が ${imp.toLocaleString()}回 表示され、${clk}回 クリックされた。<br><b>CTR（クリック率）は？</b>`,ans:rate,fmt:n=>n+"%",
+      exp:`CTR＝クリック÷表示 ＝ ${clk}÷${imp.toLocaleString()} ＝ ${rate}%`};},
+    ()=>{const spend=pick([10000,20000,50000]),mult=pick([2,3,4,5]),sales=spend*mult;
+      return{q:`広告費 ${yen(spend)} で 売上 ${yen(sales)} が出た。<br><b>ROAS（広告費に対する売上倍率）は？</b>`,ans:mult*100,fmt:n=>n+"%",
+      exp:`ROAS＝売上÷広告費 ＝ ${yen(sales)}÷${yen(spend)} ＝ ${mult}倍 ＝ ${mult*100}%`};},
+    ()=>{const regs=pick([10,30,50,100]),cpa=pick([300,500,700,800]),b=regs*cpa;
+      return{q:`登録を ${regs}件 取りたい。目標CPAは ${yen(cpa)}。<br><b>必要な広告予算は？</b>`,ans:b,fmt:yen,
+      exp:`必要予算＝目標登録×目標CPA ＝ ${regs}×${yen(cpa)} ＝ ${yen(b)}`};},
+    ()=>{const sei=pick([1,2,5,10]),cvr=pick([2,4,5,10]),regs=sei/cvr*100;
+      return{q:`成約を ${sei}件 取りたい。登録→成約率は ${cvr}%。<br><b>必要な登録数は？</b>`,ans:regs,fmt:n=>n+"件",
+      exp:`必要登録＝成約目標÷成約率 ＝ ${sei}÷${cvr}% ＝ ${regs}件`};}
+  ];
+  let drStreak=0,drBest=0,drNo=0,drAnswered=false;
+  function nextDrill(){
+    drNo++; drAnswered=false; $("drNo").textContent=drNo; $("drNext").style.display="none"; $("drExpl").classList.remove("show");
+    const d=pick(DRILLS)();
+    $("drQ").innerHTML=d.q;
+    // 選択肢：正解＋近いダミー3
+    const set=new Set([d.ans]);
+    const factors=[0.5,0.8,1.25,1.5,2,0.6];
+    while(set.size<4){ const f=pick(factors); let v=Math.round(d.ans*f); if(d.fmt(0).includes("%")) v=Math.round(d.ans*f*10)/10; if(v>0)set.add(v); }
+    const opts=shuffle([...set]);
+    const box=$("drOpts"); box.innerHTML="";
+    opts.forEach(v=>{
+      const b=document.createElement("button"); b.className="tq-opt"; b.textContent=d.fmt(v);
+      b.addEventListener("click",()=>{
+        if(drAnswered)return; drAnswered=true;
+        [...box.children].forEach(x=>x.disabled=true);
+        const ok=v===d.ans;
+        if(ok){b.classList.add("correct");drStreak++;drBest=Math.max(drBest,drStreak);}
+        else{b.classList.add("wrong");drStreak=0;[...box.children].forEach(x=>{if(x.textContent===d.fmt(d.ans))x.classList.add("correct");});}
+        $("drStreak").textContent=drStreak;$("drBest").textContent=drBest;
+        $("drExpl").innerHTML=(ok?"◎ 正解！ ":"× ")+d.exp; $("drExpl").classList.add("show");
+        $("drNext").style.display="inline-block";
+      });
+      box.appendChild(b);
+    });
+  }
+  $("drNext").addEventListener("click",nextDrill);
+  nextDrill();
+
+  /* ===================== 級認定テスト ===================== */
+  const EXAM=[
+    // 3級 基礎
+    {lv:3,q:"広告アカウントの3階層、真ん中（誰に・予算・配信先を決める）は？",o:["キャンペーン","広告セット","広告","ピクセル"],a:1,e:"キャンペーン→広告セット→広告。真ん中が広告セット。"},
+    {lv:3,q:"CPAの意味は？",o:["1クリックの費用","成果1件あたりの費用","1000回表示の費用","売上倍率"],a:1,e:"Cost Per Action。登録1件の費用。"},
+    {lv:3,q:"CTRの意味は？",o:["登録率","クリック率","表示単価","視聴率"],a:1,e:"見た人のうち押した割合。"},
+    {lv:3,q:"CVRの意味は？",o:["クリック率","成果率（登録率）","表示回数","広告費"],a:1,e:"来た人のうち登録した割合。"},
+    {lv:3,q:"CPMの意味は？",o:["1クリックの費用","1000回表示の費用","成果単価","売上"],a:1,e:"Cost Per Mille。表示単価。"},
+    {lv:3,q:"「ピクセル/コンバージョン計測」の役割は？",o:["広告を綺麗にする","成果が起きたことをMetaに伝える","予算を自動調整","画像を作る"],a:1,e:"成果をMetaに教えて最適化の土台になる。"},
+    {lv:3,q:"キャンペーン階層で決めるのは？",o:["目的","見せる画像","年齢・性別","1行目コピー"],a:0,e:"キャンペーン＝目的（何を最適化するか）。"},
+    {lv:3,q:"「リーチ」と「インプレッション」の違いは？",o:["同じ意味","リーチ＝人数、インプ＝表示回数","リーチ＝費用","インプ＝クリック数"],a:1,e:"リーチは届いた人数、インプは表示回数（重複あり）。"},
+    {lv:3,q:"フリークエンシーとは？",o:["1人あたり平均表示回数","総費用","クリック率","登録数"],a:0,e:"1人に平均何回見せたか。高いと広告疲労。"},
+    {lv:3,q:"CTA（Call To Action）とは？",o:["着地ページ","行動喚起（押させる導線）","表示単価","計測タグ"],a:1,e:"「今すぐ登録」等の行動を促す導線・ボタン。"},
+    {lv:3,q:"LPとは？",o:["広告の予算","広告クリック後に見せる着地ページ","ライン登録","表示回数"],a:1,e:"Landing Page。クリック後に最初に見せるページ。"},
+    {lv:3,q:"ROASの意味は？",o:["登録単価","広告費に対する売上倍率","クリック率","表示回数"],a:1,e:"Return On Ad Spend。広告費1円が何円の売上を生んだか。"},
+    // 2級 実戦判断
+    {lv:2,q:"CTRが低いとき、まず疑う犯人は？",o:["LP・オファー","クリエイティブ","計測","予算"],a:1,e:"押されてない＝広告が弱い。"},
+    {lv:2,q:"CTRは高いのにCVRが低い。犯人は？",o:["クリエイティブ","LP・オファー","ターゲット","CPM"],a:1,e:"押してるのに登録しない＝LP/オファー。"},
+    {lv:2,q:"配信開始直後にやってはいけないことは？",o:["数字を見る","設定を大きくいじる","プレビュー確認","クリエイティブを仕込む"],a:1,e:"学習中。いじると学習リセット。"},
+    {lv:2,q:"勝ってる広告の予算を増やす作法は？",o:["一気に倍","20%ずつ","10倍","増やさない"],a:1,e:"急増は学習リセット。20%ずつ。"},
+    {lv:2,q:"フリークエンシーが4を超えた。サインは？",o:["放置でOK","新クリエイティブ投入","予算を下げる","ターゲットを絞る"],a:1,e:"広告疲労。新作を入れる。"},
+    {lv:2,q:"今のMetaのターゲティング主流は？",o:["細かく絞る","広めに投げてAIに探させる","男性に絞る","興味10個指定"],a:1,e:"広く投げてAI最適化。"},
+    {lv:2,q:"1日のアクション数の鉄則は？",o:["何回でも","1日1アクションまで","1時間に1回","触らない"],a:1,e:"いじりすぎは学習が安定しない。"},
+    {lv:2,q:"CPAは目標以下で安定、CTR・CVRも良好。次にやるべきは？",o:["配信停止","予算を20%増やしてスケール","ターゲットを絞る","目標CPAを上げる"],a:1,e:"勝ち広告はスケール（20%ずつ）。"},
+    {lv:2,q:"インプが少なく配信が伸びない。考えられる原因は？",o:["クリエイティブが強すぎ","ターゲットが狭い／予算が小さい","CVRが高い","CTRが高い"],a:1,e:"母数不足。広げる/予算を上げる。"},
+    {lv:2,q:"CPMが平常の2倍に高騰。打ち手は？",o:["放置","クリエイティブ刷新（季節要因なら静観も）","予算を倍に","ターゲットを絞る"],a:1,e:"質低下か競合増。刷新 or 静観。"},
+    {lv:2,q:"学習リセットが起きる典型的な原因は？",o:["数字を見ること","予算の急変やターゲット変更","プレビュー","レポート作成"],a:1,e:"大きな設定変更で学習がやり直しに。"},
+    {lv:2,q:"クリックは多いのにCV計測が0。最優先で疑うのは？",o:["クリエイティブ","計測（ピクセル/CV）の不具合","LP","予算"],a:1,e:"数字が嘘。土台の計測を最優先で確認。"},
+    // 1級 応用・数字
+    {lv:1,q:"広告費2万円で登録40件。CPAは？",o:["¥400","¥500","¥800","¥1,000"],a:1,e:"20000÷40＝¥500。"},
+    {lv:1,q:"LPに500人来て50人登録。CVRは？",o:["5%","10%","20%","25%"],a:1,e:"50÷500＝10%。"},
+    {lv:1,q:"広告費5万円で売上25万円。ROASは？",o:["200%","300%","500%","50%"],a:2,e:"25万÷5万＝5倍＝500%。"},
+    {lv:1,q:"登録50件を目標CPA600円で取りたい。必要予算は？",o:["¥18,000","¥30,000","¥36,000","¥50,000"],a:1,e:"50×600＝¥30,000。"},
+    {lv:1,q:"LTV（顧客生涯価値）がCAC（獲得単価）より大きいと？",o:["赤字","黒字（儲かる）","変わらない","計測ミス"],a:1,e:"入ってくる>かかる＝黒字。目標CPAを決める根拠。"},
+    {lv:1,q:"勝ちクリエイティブを別オーディエンスに複製する手法は？",o:["縦スケール","横スケール","学習リセット","ABテスト"],a:1,e:"横スケール。類似オーディエンスが鉄板。"},
+    {lv:1,q:"クリエイティブABテストの正しいやり方は？",o:["全部いっぺんに変える","1要素だけ変えて比べる","毎日変える","変えない"],a:1,e:"1要素ずつ。何が効いたか分かる。"},
+    {lv:1,q:"類似オーディエンスとは？",o:["既存登録者に似た人をMetaに探させる機能","年齢を絞る機能","予算配分機能","計測タグ"],a:0,e:"登録者リストに似た人を探す。スケールの主力。"},
+    {lv:1,q:"目標CPAの正しい決め方は？",o:["なんとなく勘で","成約価値・LTVから逆算","競合と同じにする","一番安い額"],a:1,e:"後ろ（成約・LTV）から逆算して決める。"},
+    {lv:1,q:"事故防止に有効な自動ルールの例は？",o:["CPAが目標の2倍で自動停止＋通知","毎時予算を倍に","ランダムで停止","何もしない"],a:0,e:"暴走を自動で止める保険。"},
+    {lv:1,q:"新クリエイティブを補充するベストなタイミングは？",o:["疲労してから慌てて","フリークエンシーが上がる前に常に仕込む","年に1回","補充しない"],a:1,e:"勝ってても飽きられる前に2〜3本仕込んでおく。"},
+    {lv:1,q:"成約2件・登録→成約率4%のとき、必要な登録数は？",o:["8件","25件","50件","100件"],a:2,e:"2÷4%＝50件。"},
+    // 3級 追加
+    {lv:3,q:"CPCの意味は？",o:["1クリックの費用","成果単価","表示単価","売上倍率"],a:0,e:"Cost Per Click。1クリックの費用。"},
+    {lv:3,q:"CTAボタンの例として正しいのは？",o:["会社概要","『今すぐ登録する』","プライバシーポリシー","運営者情報"],a:1,e:"行動を促す導線。『今すぐ登録』など。"},
+    {lv:3,q:"インプレッションとは？",o:["広告が表示された回数","登録した人数","クリック単価","売上"],a:0,e:"表示回数（同じ人に2回でも2）。"},
+    {lv:3,q:"LTVの意味は？",o:["顧客生涯価値","クリック率","表示単価","登録数"],a:0,e:"1人の顧客が生涯で生む価値。"},
+    {lv:3,q:"広告（クリエイティブ）階層で決めるのは？",o:["配信の目的","見せる画像・動画・文章","予算の額","計測タグ"],a:1,e:"一番下の広告＝実際に見せるもの。"},
+    {lv:3,q:"コンバージョン（CV）とは？",o:["表示回数","設定した成果（登録・購入など）","広告費","クリック単価"],a:1,e:"ゴール達成1回。送客モデルでは『LINE登録』に置くことが多い。"},
+    {lv:3,q:"CPMが下がると一般的にどうなる？",o:["同じ予算で多く表示できる","表示が減る","必ず登録が増える","費用が増える"],a:0,e:"表示単価が下がる＝同予算で露出が増える。良いクリエイティブはCPMが下がりやすい。"},
+    {lv:3,q:"フリークエンシーが高いと起こりやすいのは？",o:["広告疲労（飽き）","CPMが必ず下がる","登録が必ず増える","計測が止まる"],a:0,e:"同じ人に出しすぎて飽きられる。"},
+    // 2級 追加
+    {lv:2,q:"CVRが低い（登録率が悪い）とき、まず見直すのは？",o:["広告の画像","LP・オファー","CPM","フリークエンシー"],a:1,e:"クリック後に登録しない＝LP/オファー側。"},
+    {lv:2,q:"配信先がStories/Reels中心で成果が薄い。打ち手は？",o:["縦型(9:16)クリエイティブを用意","横長画像を増やす","予算を倍に","配信停止"],a:0,e:"縦型の面には縦型素材を合わせる。"},
+    {lv:2,q:"同じターゲットで広告セットを増やしたら全体のCPAが悪化。原因は？",o:["広告疲労","オーディエンス重複（カニバリ）","計測ミス","LP不良"],a:1,e:"自社の広告同士で入札を取り合いCPMが上がる。"},
+    {lv:2,q:"登録は好調・CPAも良好なのに面談予約が伸びない。直すべきは？",o:["広告クリエイティブ","ナーチャリング/予約導線（広告の後ろ）","CPM","ターゲット"],a:1,e:"広告のKPIは達成。問題はファネル後半。"},
+    {lv:2,q:"週末だけCPAが安定して悪化する。考えられる要因は？",o:["曜日・時間帯要因","計測の不具合","クリエイティブ疲労","学習リセット"],a:0,e:"曜日で規則的に差＝時間帯/曜日要因。スケジュール配信で対応。"},
+    {lv:2,q:"CPMが安くクリックもあるのにCVRがほぼ0。原因は？",o:["ターゲット/特典のミスマッチ","学習期間中","予算過多","フリークエンシー不足"],a:0,e:"安さに釣られた無関係層が来てる可能性。ターゲットと特典の整合を直す。"},
+    {lv:2,q:"インプが激減し予算が消化されない。打ち手は？",o:["予算を上げる/ターゲットを広げる","予算を下げる","配信停止","クリエイティブを減らす"],a:0,e:"オークションで負け or 母数枯渇。枠を取り戻す。"},
+    {lv:2,q:"クリエイティブは何本くらい入れて配信するのが基本？",o:["1本だけで勝負","3〜5本入れてMetaに勝者を選ばせる","20本以上","入れない"],a:1,e:"複数入れて勝者を見つけさせる。1本はギャンブル。"},
+    {lv:2,q:"広告疲労に備えて日頃やっておくべきは？",o:["新クリエイティブを2〜3本仕込んでおく","予算を毎日変える","ターゲットを毎日変える","何もしない"],a:0,e:"飽きられる前に補充できるよう常に仕込む。"},
+    // 1級 追加
+    {lv:1,q:"広告費3万円で登録60件。CPAは？",o:["¥300","¥500","¥600","¥800"],a:1,e:"30000÷60＝¥500。"},
+    {lv:1,q:"表示10,000回でクリック150回。CTRは？",o:["1.5%","15%","0.15%","3%"],a:0,e:"150÷10000＝1.5%。"},
+    {lv:1,q:"広告費2万円で売上8万円。ROASは？",o:["200%","300%","400%","40%"],a:2,e:"8万÷2万＝4倍＝400%。"},
+    {lv:1,q:"登録100件を目標CPA700円で取りたい。必要予算は？",o:["¥50,000","¥70,000","¥100,000","¥7,000"],a:1,e:"100×700＝¥70,000。"},
+    {lv:1,q:"動画広告で『視聴は多いがクリックが少ない』。最も効くのは？",o:["冒頭3秒と明確なCTAを足す","動画を長くする","予算を倍に","配信停止"],a:0,e:"行動導線が弱い。冒頭フック＋CTA。"},
+    {lv:1,q:"予算を増やすとき、CPAが一時的にどうなることがある？",o:["必ず下がる","一時的に上がることがある（要観察）","変わらない","計測が止まる"],a:1,e:"増額直後はCPAが上がることも。数日見て判断、20%ずつ。"},
+    {lv:1,q:"類似オーディエンスを作る元になるのは？",o:["既存の登録者/顧客リスト","競合のリスト","ランダムな人","年齢だけ"],a:0,e:"自社の登録者に似た人を探させる。質の高い元リストが鍵。"},
+    {lv:1,q:"目標CPAが『成約価値の範囲内』に収まっているべき理由は？",o:["見栄えのため","獲得コストが利益を超えると赤字になるから","Metaの規則","競合対策"],a:1,e:"CPA（×転換率）が成約価値/LTVを超えると赤字。逆算で上限を決める。"},
+    {lv:1,q:"ABテストで『1要素ずつ変える』のはなぜ？",o:["楽だから","何が効いたか特定できるから","Metaの規則だから","予算節約のため"],a:1,e:"複数同時に変えると勝因が分からない。「圧弱め/圧強め」と同じ思想。"}
+  ];
+  let exLv=3,exPool=[],exI=0,exScore=0;
+  [...$("levelPick").querySelectorAll(".levelcard")].forEach(c=>c.addEventListener("click",()=>startExam(+c.dataset.lv)));
+  function startExam(lv){
+    exLv=lv; exScore=0; exI=0;
+    if(lv===0){ exPool=shuffle(EXAM.slice()).slice(0,20); $("exLv").textContent="修了試験"; }
+    else { exPool=shuffle(EXAM.filter(q=>q.lv===lv)).slice(0,10); $("exLv").textContent=lv+"級"; }
+    $("levelPick").style.display="none"; $("cert").style.display="none"; $("examRun").style.display="block";
+    renderExam();
+  }
+  function renderExam(){
+    const q=exPool[exI];
+    $("exNo").textContent=exI+1; $("exTot").textContent=exPool.length; $("exScore").textContent=exScore;
+    $("exQ").innerHTML=q.q; $("exExpl").classList.remove("show"); $("exNext").style.display="none";
+    const box=$("exOpts"); box.innerHTML="";
+    const order=shuffle(q.o.map((_,i)=>i)); let done=false;
+    order.forEach(i=>{
+      const b=document.createElement("button"); b.className="tq-opt"; b.textContent=q.o[i];
+      b.addEventListener("click",()=>{
+        if(done)return; done=true; [...box.children].forEach(x=>x.disabled=true);
+        const ok=i===q.a;
+        if(ok){b.classList.add("correct");exScore++;}
+        else{b.classList.add("wrong");[...box.children].forEach(x=>{if(x.textContent===q.o[q.a])x.classList.add("correct");});}
+        $("exScore").textContent=exScore;
+        $("exExpl").innerHTML=(ok?"◎ 正解！ ":"× 正解は「"+q.o[q.a]+"」 ")+q.e; $("exExpl").classList.add("show");
+        $("exNext").style.display="inline-block";
+      });
+      box.appendChild(b);
+    });
+  }
+  $("exNext").addEventListener("click",()=>{
+    exI++;
+    if(exI<exPool.length){ renderExam(); }
+    else{ finishExam(); }
+  });
+  function finishExam(){
+    $("examRun").style.display="none"; $("cert").style.display="block";
+    const total=exPool.length, passLine=exLv===0?16:7;
+    const pass=exScore>=passLine;
+    const label=exLv===0?"修了試験":exLv+"級";
+    $("certTitle").textContent=pass?`${label} 合格！`:`${label} 不合格`;
+    $("certScore").innerHTML=`<span class="pbig">${exScore}</span> / ${total} 正解`;
+    let msg;
+    if(exLv===0){
+      if(exScore===total) msg="全問正解で修了！Meta広告の基礎・実戦・応用すべて身についた。あとは本番で回すだけ。";
+      else if(pass) msg="修了おめでとう！全範囲を一通りマスター。自信を持って実戦へ。";
+      else msg="あと少しで修了。間違えた分野（基礎/実戦/応用）を各級で復習してから再挑戦しよう。";
+    } else if(exScore===total) msg=exLv===1?"満点！全級制覇、もう立派な運用者。最後に修了試験へ！":`満点！${exLv}級は完璧。次は${exLv-1}級に挑戦！`;
+    else if(pass) msg=exLv===1?"1級合格、実戦投入レベル。仕上げに修了試験へ！":`合格！次は${exLv-1}級に挑戦しよう。`;
+    else msg="あと一歩。解説を読み返して、もう一度挑戦しよう。間違えた分だけ強くなる。";
+    $("certMsg").textContent=msg;
+    $("cert").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  $("certRetry").addEventListener("click",()=>startExam(exLv));
+  $("certBack").addEventListener("click",()=>{ $("cert").style.display="none"; $("levelPick").style.display="grid"; });
+
+  /* ===================== ABテスト判定道場 ===================== */
+  let abStreak=0,abBest=0,abNo=0,abAnswered=false;
+  function nextAB(){
+    abNo++; abAnswered=false; $("abNo").textContent=abNo; $("abNext").style.display="none"; $("abExpl").classList.remove("show");
+    // 真のCVRと表示数を生成
+    const imps=[300,500,800,1500,3000,5000];
+    const impA=pick(imps), impB=pick(imps);
+    let cvrA=pick([4,5,6,8,10,12])/100, cvrB=pick([4,5,6,8,10,12])/100;
+    // たまに僅差にする
+    if(Math.random()<0.4){ cvrB=cvrA*pick([0.95,1.05,1.1]); }
+    const regsA=Math.max(0,Math.round(impA*cvrA*rnd(0.85,1.15)));
+    const regsB=Math.max(0,Math.round(impB*cvrB*rnd(0.85,1.15)));
+    const oA=regsA/impA, oB=regsB/impB;
+    // 判定：両方15件以上 かつ 相対差25%以上 → 勝者確定、それ以外は不足
+    const enough = regsA>=15 && regsB>=15;
+    const relDiff = Math.abs(oA-oB)/Math.min(oA,oB||1);
+    let truth; // 0=A,1=B,2=不足
+    if(enough && relDiff>=0.25) truth = oA>oB?0:1;
+    else truth = 2;
+    // カード描画
+    $("abRow").innerHTML=`
+      <div class="abcard" id="abcardA"><div class="abname">広告A</div><div class="big">${(oA*100).toFixed(1)}%</div><div class="sm">登録 ${regsA}件<br>表示 ${impA.toLocaleString()}回</div></div>
+      <div class="abcard" id="abcardB"><div class="abname">広告B</div><div class="big">${(oB*100).toFixed(1)}%</div><div class="sm">登録 ${regsB}件<br>表示 ${impB.toLocaleString()}回</div></div>`;
+    const opts=["広告Aを残す","広告Bを残す","まだ判断できない（データ不足）"];
+    const box=$("abOpts"); box.innerHTML="";
+    opts.forEach((o,i)=>{
+      const b=document.createElement("button"); b.className="tq-opt"; b.textContent=o;
+      b.addEventListener("click",()=>{
+        if(abAnswered)return; abAnswered=true;
+        [...box.children].forEach(x=>x.disabled=true);
+        const ok=i===truth;
+        if(ok){b.classList.add("correct");abStreak++;abBest=Math.max(abBest,abStreak);}
+        else{b.classList.add("wrong");box.children[truth].classList.add("correct");abStreak=0;}
+        $("abStreak").textContent=abStreak;$("abBest").textContent=abBest;
+        if(truth<2) $("abcard"+(truth===0?"A":"B")).classList.add("win");
+        let why;
+        if(truth===2){
+          if(regsA<15||regsB<15) why=`まだ登録が少ない（A:${regsA}件 / B:${regsB}件）。数件の差は"たまたま"の可能性大。<b>もっと回してから判断</b>。`;
+          else why=`登録は貯まったが、CVRの差が小さい（${(oA*100).toFixed(1)}% vs ${(oB*100).toFixed(1)}%）。<b>明確な差とは言えない</b>のでもう少し様子見。`;
+        } else {
+          why=`登録が両方十分（A:${regsA} / B:${regsB}）＆差もハッキリ。勝者は<b>広告${truth===0?"A":"B"}</b>。これは決めてOK。`;
+        }
+        $("abExpl").innerHTML=(ok?"◎ 正解！ ":"× ")+why; $("abExpl").classList.add("show");
+        $("abNext").style.display="inline-block";
+      });
+      box.appendChild(b);
+    });
+  }
+  $("abNext").addEventListener("click",nextAB);
+  nextAB();
+
+  /* ===================== フック道場 ===================== */
+  const HOOKS=[
+    {scene:"勉強会の登録直後、参加を後押しするLINE1通目。最初の1行は？",
+     o:["こんばんはー！担当者です😊","個別にご連絡失礼します。","【ラストチャンス】本日締切です！"],a:1,
+     e:"「個別にご連絡失礼します」が正解。①サムネ開封対策（「こんばんは」は開かれにくい）②圧をかけない③個別連絡感。「ラストチャンス」は圧が強くて女性層は反転。「こんばんはー」も自己紹介から入ると弱い。"},
+    {scene:"キャンセルした人への再アプローチ。最初の1行は？",
+     o:["なぜ来なかったんですか？","お子さまの体調、大丈夫でしたか？","無断キャンセルは困ります。"],a:1,
+     e:"共感型が正解。「お子さまの体調〜」は責めずに寄り添う→返信率が跳ねる（実証100%）。「なぜ来なかった」は詰問、「無断キャンセル」は警告でNG。"},
+    {scene:"広告の1行目（メルカリ系・女性向け）。一番クリックされるのは？",
+     o:["副業で月10万稼ぐ方法！","ローン返済を早めて、投資フェーズに進みたい方へ","今すぐ稼ぎたい人募集",],a:1,
+     e:"前向き訴求が正解。「ローン返済を早めて投資フェーズへ」は動ける人を集める。「月10万」「今すぐ稼ぐ」は余裕のない層・特典目当てを集めてしまう。"},
+    {scene:"登録のお礼＋次の行動をお願いするLINE。最初の1行は？",
+     o:["登録ありがとうございます！早速ですが3つお願いが…","ご登録ありがとうございます☺️ まず1つだけ。","登録まだの方はお急ぎを！"],a:1,
+     e:"「まず1つだけ」が正解。1通1アクションで認知負荷を下げる。「3つお願い」は多すぎて全部やらない。「お急ぎを」は煽り。"},
+    {scene:"勉強会リマインド（前日夜）。最初の1行は？",
+     o:["明日の勉強会、お席を確保しています☺️","参加されますよね？","明日です！絶対に来てください！！"],a:0,
+     e:"「お席を確保しています」が正解。歓迎＋柔らかさ。「参加されますよね」は圧、「絶対に来て！！」は脅しトーンで逆効果。"},
+    {scene:"在宅ワーク系の広告1行目。NGワードを避けつつ訴求。正解は？",
+     o:["メルカリ物販で稼ぐ！","おうち時間を、ちょっとした収入に変えませんか","転売で儲ける方法"],a:1,
+     e:"「おうち時間を収入に」が正解。「物販」「メルカリ」「転売」はブロック対象＆印象も悪い。間接表現で柔らかく。"},
+    {scene:"自己肯定感を上げてから行動を促すマインドセット配信。最初の1行は？",
+     o:["あなたはもっとできるはず！","子どもに『挑戦してごらん』って言えてますか？","今のままでいいんですか？"],a:1,
+     e:"「子どもに言えてますか？」が正解。「子どもに言うこと＝ビジネスの本質」で内省を促す。「もっとできるはず」は空虚、「今のままでいいの？」は不安煽り。"},
+    {scene:"面談予約を促すLINE。最初の1行は？",
+     o:["まだ予約していませんよね？","30分だけ、あなた専用の時間をご用意しました","予約しないと損しますよ"],a:1,
+     e:"「30分だけ専用の時間」が正解。所要時間明示＋特別感。「まだ予約してませんよね」は催促、「損する」は脅し。"}
+  ];
+  let hookOrder=shuffle(HOOKS.map((_,i)=>i)),hookI=0,hookScore=0,hookDone=0;
+  function loadHook(){
+    if(hookI>=hookOrder.length){hookOrder=shuffle(HOOKS.map((_,i)=>i));hookI=0;}
+    const h=HOOKS[hookOrder[hookI]];
+    $("hookNo").textContent=hookDone+1;
+    $("hookScene").textContent=h.scene;
+    $("hookExpl").classList.remove("show");$("hookNext").style.display="none";
+    const order=shuffle(h.o.map((_,i)=>i)); let done=false;
+    const box=$("hookOpts"); box.innerHTML="";
+    order.forEach(i=>{
+      const b=document.createElement("button"); b.className="tq-opt"; b.textContent="「"+h.o[i]+"」";
+      b.addEventListener("click",()=>{
+        if(done)return;done=true;[...box.children].forEach(x=>x.disabled=true);
+        const ok=i===h.a; hookDone++;
+        if(ok){b.classList.add("correct");hookScore++;}
+        else{b.classList.add("wrong");[...box.children].forEach(x=>{if(x.textContent==="「"+h.o[h.a]+"」")x.classList.add("correct");});}
+        $("hookScore").textContent=hookScore;$("hookDone").textContent=hookDone;
+        $("hookExpl").innerHTML=(ok?"◎ 正解！ ":"× ")+h.e;$("hookExpl").classList.add("show");
+        $("hookNext").style.display="inline-block";
+      });
+      box.appendChild(b);
+    });
+  }
+  $("hookNext").addEventListener("click",()=>{hookI++;loadHook();});
+  loadHook();
+
+  /* ===================== 実戦演習（業種別） ===================== */
+  const MERONE=[
+    {c:"資産形成スクール",scene:"金融・資産形成スクールの勉強会。次のサービスへ送客する広告ターゲットを決める。",
+     q:"どの訴求が「動ける人」を集める？",
+     o:["「生活防衛費・ローン返済に困っている方へ」","「ローン返済を早めて、投資フェーズに進みたい方へ」","「とにかく今すぐお金が欲しい方へ」"],a:1,
+     e:"前向き訴求が鉄則。後ろ向き訴求は余裕のない層を集めて成約しない。業界の共通言語でのフィルタも有効。"},
+    {c:"ママ向け講座",scene:"ママ向けスキル講座の集客広告。過去データに勝ちパターンがある。",
+     q:"クリエイティブの型は？",
+     o:["受講生の事例・実績を先に見せる事例先行型","「入りましょう」と直接訴求","講師の経歴を長々と説明"],a:0,
+     e:"受講生事例先行型が勝ち（過去実績で反応が最も高かった）。直接訴求は失敗パターン。ママは「自分にもできそう」な事例に反応する。"},
+    {c:"ママ向け講座",scene:"勉強会の時間設定を広告・配信文に書く。",
+     q:"正しい表記は？",
+     o:["30分でサクッと","60分（1時間）でしっかり","時間は未定"],a:1,
+     e:"この講座は60分（1時間）が正。時間を短く見せたり曖昧にすると期待とズレる。事実を正確に書く。"},
+    {c:"在宅ワークスクール",scene:"在宅ワーク系スクールへの送客広告。配信プラットフォームのNGワードに注意。",
+     q:"広告文として安全なのは？",
+     o:["メルカリ物販で稼ぐ","せどり・転売で副収入","おうちで、眠っているモノを収入に変える"],a:2,
+     e:"「物販」「メルカリ」「せどり」「転売」等はブロックされやすく印象も悪化。間接表現で柔らかく＋女性が動ける言葉に。"},
+    {c:"キャリアスクール",scene:"体験前のナーチャリングLINE設計。参加率を上げたい。",
+     q:"効果的な設計は？",
+     o:["一方的に情報を送り続ける","双方向のやり取りで関係を作り、自己説得を促す","参加を強く催促する"],a:1,
+     e:"双方向化＋自己説得が核（実データで参加率が大きく上がった）。死に時間を関係構築に変える。一方通行・催促は脱落を生む。"},
+    {c:"共通",scene:"どの案件でも、女性メインで集客したい広告の設計。",
+     q:"正しい設計は？",
+     o:["特典を冒頭で大きく打ち出す","冒頭からママ・女性属性で絞り込み、特典は文末に控えめ","男女問わず広く訴求"],a:1,
+     e:"特典目当て・男性流入を排除するため、冒頭で女性属性に絞る。特典前面はノイズ層を集める。"},
+    {c:"資産形成スクール",scene:"面談担当者が語る顧客の痛み。広告の共感フックに使う。",
+     q:"刺さるフック素材は？",
+     o:["「もっと早く始めるべきでした」","「過去にスクールで失敗して、また失敗するのが怖い」","「お金は余っています」"],a:1,
+     e:"過去の失敗→また怖い、が刺さる痛み（面談データ実証）。共感フックで「自分のこと」と感じさせる。"},
+    {c:"ママ向け講座",scene:"配信で1通に複数のお願いを入れたくなった。",
+     q:"どうする？",
+     o:["1通に3つまとめて効率化","1通1アクションに分ける","お願いはまとめて最後に箇条書き"],a:1,
+     e:"1通1アクションが原則。複数依頼は認知負荷で全部やられない。配信過多はキャンセルを生みやすい。"}
+  ];
+  let mrOrder=shuffle(MERONE.map((_,i)=>i)),mrI=0,mrScore=0,mrDone=0;
+  function loadMr(){
+    if(mrI>=mrOrder.length){mrOrder=shuffle(MERONE.map((_,i)=>i));mrI=0;}
+    const m=MERONE[mrOrder[mrI]];
+    $("mrNo").textContent=mrDone+1;
+    $("mrTag").innerHTML=`<span class="client-tag">${m.c}</span>`;
+    $("mrScene").textContent=m.scene; $("mrQ").textContent=m.q;
+    $("mrExpl").classList.remove("show");$("mrNext").style.display="none";
+    const order=shuffle(m.o.map((_,i)=>i)); let done=false;
+    const box=$("mrOpts"); box.innerHTML="";
+    order.forEach(i=>{
+      const b=document.createElement("button"); b.className="tq-opt"; b.textContent=m.o[i];
+      b.addEventListener("click",()=>{
+        if(done)return;done=true;[...box.children].forEach(x=>x.disabled=true);
+        const ok=i===m.a; mrDone++;
+        if(ok){b.classList.add("correct");mrScore++;}
+        else{b.classList.add("wrong");[...box.children].forEach(x=>{if(x.textContent===m.o[m.a])x.classList.add("correct");});}
+        $("mrScore").textContent=mrScore;$("mrDone").textContent=mrDone;
+        $("mrExpl").innerHTML=(ok?"◎ 正解！ ":"× ")+m.e;$("mrExpl").classList.add("show");
+        $("mrNext").style.display="inline-block";
+      });
+      box.appendChild(b);
+    });
+  }
+  $("mrNext").addEventListener("click",()=>{mrI++;loadMr();});
+  loadMr();
+</script>
+</body>
+</html>
